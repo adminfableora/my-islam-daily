@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /my-islam-daily/pay.html
+Disallow: /my-islam-daily/payment-done.html
+Disallow: /my-islam-daily/_seo/
+
+Sitemap: https://adminfableora.github.io/my-islam-daily/sitemap.xml
