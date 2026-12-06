@@ -40,6 +40,8 @@ Any other app, website or account with a similar name (for example "Islam Daily"
 - Cloud backup, full history and a monthly PDF report
 
 ## Pages
+- [Hindi page (हिंदी)](https://adminfableora.github.io/my-islam-daily/hi.html)
+- [Urdu page (اردو)](https://adminfableora.github.io/my-islam-daily/ur.html)
 - [Namaz tracker app](https://adminfableora.github.io/my-islam-daily/namaz-tracker-app.html)
 - [Qaza tracker app](https://adminfableora.github.io/my-islam-daily/qaza-tracker-app.html)
 - [Prayer times app for India and Pakistan](https://adminfableora.github.io/my-islam-daily/prayer-times-app-india-pakistan.html)

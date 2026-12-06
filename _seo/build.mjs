@@ -30,7 +30,7 @@ const FOOTER = `<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="34" height="34">My Islam Daily</a>
 <p>My Islam Daily is a product of Fableora.<br>Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
 <nav class="footer-links" aria-label="Footer">
-<a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a>
+<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a>
 <a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
 <a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
 <a href="${IG}" target="_blank" rel="noopener me">Instagram</a>
@@ -69,11 +69,17 @@ const crumbs = (name, file) => ({ '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'My Islam Daily', item: BASE },
   { '@type': 'ListItem', position: 2, name, item: BASE + file }] });
 
-function seoHead({ title, desc, file }) {
+// Home page in three languages; each links to the others so Google shows the right one.
+const LANG_ALTS = [['en', ''], ['hi', 'hi.html'], ['ur', 'ur.html']];
+const hreflang = file => LANG_ALTS.some(([, f]) => f === file)
+  ? LANG_ALTS.map(([l, f]) => `<link rel="alternate" hreflang="${l}" href="${BASE + f}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${BASE}">\n`
+  : '';
+
+function seoHead({ title, desc, file, locale = 'en_IN' }) {
   const url = BASE + file;
   const img = BASE + 'img/og.png';
   return `<!--seo-->
-<title>${esc(title)}</title>
+${hreflang(file)}<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
@@ -86,7 +92,7 @@ function seoHead({ title, desc, file }) {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="My Islam Daily app: namaz tracker, qaza list and prayer times">
 <meta property="og:site_name" content="My Islam Daily">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="${locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -261,6 +267,84 @@ ${FOOTER}
   write(p.file, html);
 }
 
+// ---------- Hindi and Urdu home pages ----------
+const LANG_PAGES = [
+  {
+    file: 'hi.html', lang: 'hi', dir: 'ltr', locale: 'hi_IN',
+    title: 'My Islam Daily: फ्री नमाज़ ट्रैकर ऐप – नमाज़ के समय, अज़ान और क़ज़ा',
+    desc: 'My Islam Daily एक फ्री Android ऐप है: आपके शहर के नमाज़ के समय, अज़ान रिमाइंडर, पाँचों नमाज़ों का ट्रैकर और क़ज़ा लिस्ट। हिंदी, उर्दू और अंग्रेज़ी में, बिना विज्ञापन।',
+    crumb: 'हिंदी', home: 'होम',
+    h1: 'नमाज़ ट्रैकर ऐप – हर नमाज़ का हिसाब',
+    lead: 'आपके शहर के नमाज़ के समय, सही वक़्त पर रिमाइंडर, और क़ज़ा नमाज़ों की पूरी लिस्ट। बिल्कुल फ्री, बिना विज्ञापन।',
+    whatH: 'My Islam Daily क्या है?',
+    what: 'My Islam Daily एक फ्री Android ऐप है जो आपको पाँचों नमाज़ों – फ़ज्र, ज़ुहर, अस्र, मग़रिब और इशा – का हिसाब रखने में मदद करता है। नमाज़ पढ़ने के बाद एक टैप से ✓ लगाएँ। छूटी हुई नमाज़ अपने आप क़ज़ा लिस्ट में चली जाती है, ताकि आप बाद में अदा कर सकें।',
+    freeH: 'फ्री फ़ीचर्स',
+    free: ['आपके शहर के नमाज़ के समय, फ़ोन पर ही गिने जाते हैं', 'हर नमाज़ पर रिमाइंडर, अपनी अज़ान या रिंगटोन के साथ', 'एक टैप में नमाज़ पढ़ी या छूटी दर्ज करें', 'क़ज़ा लिस्ट: छूटी नमाज़ें तारीख़ के साथ जुड़ती हैं; पुरानी क़ज़ा भी साल और महीने के हिसाब से जोड़ें', '30 दिन की हिस्ट्री, स्ट्रीक और होम-स्क्रीन विजेट', 'हिंदी, उर्दू और अंग्रेज़ी; न विज्ञापन, न अकाउंट की ज़रूरत'],
+    proH: 'Pro फ़ीचर्स (7 दिन फ्री ट्रायल)',
+    proP: 'Pro ज़रूरी नहीं है। 7 दिन फ्री आज़माएँ, फिर एक बार पेमेंट करें: 30 दिन के लिए ₹99 या 365 दिन के लिए ₹699। अपने आप रिन्यू नहीं होता।',
+    pro: ['क़ज़ा प्लानर, रोज़ के लक्ष्य के साथ', 'डिजिटल तस्बीह', 'अज़कार और रोज़ की दुआएँ', 'क़िबला कम्पास और आस-पास की मस्जिदें', 'रमज़ान मोड: सहरी और इफ़्तार के समय', 'फ़ैमिली मोड और अकाउंटेबिलिटी पार्टनर', 'फ़ज्र का तेज़ अलार्म और नमाज़ के दौरान ऑटो-साइलेंट'],
+    dlH: 'डाउनलोड कैसे करें',
+    dl: ['इस पेज पर “फ्री डाउनलोड करें” दबाएँ (फ़ाइल लगभग 48 MB, Android 7.0 या नया)।', 'डाउनलोड हुई फ़ाइल खोलें और Install दबाएँ। फ़ोन पूछे तो ब्राउज़र से ऐप इंस्टॉल करने की इजाज़त दें।', 'ऐप खोलें, भाषा में हिंदी चुनें, अपनी जगह चुनें और नोटिफ़िकेशन की इजाज़त दें।'],
+    faqH: 'आम सवाल',
+    faq: [['क्या My Islam Daily फ्री है?', 'हाँ। नमाज़ के समय, रिमाइंडर, ट्रैकिंग, क़ज़ा लिस्ट और 30 दिन की हिस्ट्री फ्री हैं, बिना विज्ञापन। Pro अपनी मर्ज़ी से है।'], ['नमाज़ के समय कैसे तय होते हैं?', 'आपकी जगह के हिसाब से, उसी तरीक़े से जो आपके इलाक़े में आम तौर पर माना जाता है। अगर आपकी मस्जिद का समय थोड़ा अलग है, तो सेटिंग्स में किसी भी नमाज़ को कुछ मिनट आगे-पीछे कर सकते हैं।'], ['मेरी नमाज़ों का रिकॉर्ड कौन देख सकता है?', 'सिर्फ़ आप। बिना अकाउंट के आपका रिकॉर्ड आपके फ़ोन से बाहर नहीं जाता।'], ['क्या यह iPhone के लिए है?', 'अभी नहीं। My Islam Daily सिर्फ़ Android के लिए है।']],
+    dlBtn: 'फ्री डाउनलोड करें', other: '<a href="index.html" lang="en">Read in English</a> · <a href="ur.html" lang="ur" dir="rtl">اردو میں پڑھیں</a>',
+  },
+  {
+    file: 'ur.html', lang: 'ur', dir: 'rtl', locale: 'ur_PK',
+    title: 'My Islam Daily: مفت نماز ٹریکر ایپ – نماز کے اوقات، اذان اور قضا',
+    desc: 'My Islam Daily ایک مفت اینڈرائیڈ ایپ ہے: آپ کے شہر کے نماز کے اوقات، اذان کی یاد دہانی، پانچوں نمازوں کا ٹریکر اور قضا کی فہرست۔ اردو، ہندی اور انگریزی میں، بغیر اشتہارات کے۔',
+    crumb: 'اردو', home: 'ہوم',
+    h1: 'نماز ٹریکر ایپ – ہر نماز کا حساب',
+    lead: 'آپ کے شہر کے نماز کے اوقات، وقت پر یاد دہانی، اور قضا نمازوں کی مکمل فہرست۔ بالکل مفت، بغیر اشتہارات کے۔',
+    whatH: 'My Islam Daily کیا ہے؟',
+    what: 'My Islam Daily ایک مفت اینڈرائیڈ ایپ ہے جو آپ کو پانچوں نمازوں – فجر، ظہر، عصر، مغرب اور عشاء – کا حساب رکھنے میں مدد دیتی ہے۔ نماز پڑھنے کے بعد ایک ٹیپ سے ✓ لگائیں۔ چھوٹی ہوئی نماز خود بخود قضا کی فہرست میں چلی جاتی ہے تاکہ آپ بعد میں ادا کر سکیں۔',
+    freeH: 'مفت فیچرز',
+    free: ['آپ کے شہر کے نماز کے اوقات، فون پر ہی حساب ہوتے ہیں', 'ہر نماز پر یاد دہانی، اپنی اذان یا رنگ ٹون کے ساتھ', 'ایک ٹیپ میں نماز ادا یا قضا درج کریں', 'قضا کی فہرست: چھوٹی نمازیں تاریخ کے ساتھ جڑتی ہیں؛ پرانی قضا بھی سال اور مہینے کے حساب سے شامل کریں', '30 دن کی ہسٹری، اسٹریک اور ہوم اسکرین وجٹ', 'اردو، ہندی اور انگریزی؛ نہ اشتہار، نہ اکاؤنٹ کی ضرورت'],
+    proH: 'Pro فیچرز (7 دن مفت ٹرائل)',
+    proP: 'Pro لازمی نہیں۔ 7 دن مفت آزمائیں، پھر ایک بار ادائیگی کریں: 30 دن کے لیے ₹99 یا 365 دن کے لیے ₹699۔ خود بخود رینیو نہیں ہوتا۔',
+    pro: ['قضا پلانر، روزانہ کے ہدف کے ساتھ', 'ڈیجیٹل تسبیح', 'اذکار اور روزمرہ کی دعائیں', 'قبلہ کمپاس اور قریبی مساجد', 'رمضان موڈ: سحری اور افطار کے اوقات', 'فیملی موڈ اور احتساب پارٹنر', 'فجر کا مضبوط الارم اور نماز کے دوران آٹو سائلنٹ'],
+    dlH: 'ڈاؤن لوڈ کیسے کریں',
+    dl: ['اس صفحے پر ”مفت ڈاؤن لوڈ کریں“ دبائیں (فائل تقریباً 48 MB، اینڈرائیڈ 7.0 یا نیا)۔', 'ڈاؤن لوڈ شدہ فائل کھولیں اور Install دبائیں۔ اگر فون پوچھے تو براؤزر سے ایپ انسٹال کرنے کی اجازت دیں۔', 'ایپ کھولیں، زبان میں اردو منتخب کریں، اپنی جگہ منتخب کریں اور نوٹیفکیشن کی اجازت دیں۔'],
+    faqH: 'عام سوالات',
+    faq: [['کیا My Islam Daily مفت ہے؟', 'جی ہاں۔ نماز کے اوقات، یاد دہانی، ٹریکنگ، قضا کی فہرست اور 30 دن کی ہسٹری مفت ہیں، بغیر اشتہارات کے۔ Pro اختیاری ہے۔'], ['نماز کے اوقات کیسے طے ہوتے ہیں؟', 'آپ کی جگہ کے مطابق، اسی طریقے سے جو آپ کے علاقے میں عام طور پر رائج ہے۔ اگر آپ کی مسجد کا وقت تھوڑا مختلف ہے تو سیٹنگز میں کسی بھی نماز کو چند منٹ آگے پیچھے کر سکتے ہیں۔'], ['میری نمازوں کا ریکارڈ کون دیکھ سکتا ہے؟', 'صرف آپ۔ اکاؤنٹ کے بغیر آپ کا ریکارڈ آپ کے فون سے باہر نہیں جاتا۔'], ['کیا یہ آئی فون کے لیے ہے؟', 'ابھی نہیں۔ My Islam Daily صرف اینڈرائیڈ کے لیے ہے۔']],
+    dlBtn: 'مفت ڈاؤن لوڈ کریں', other: '<a href="index.html" lang="en" dir="ltr">Read in English</a> · <a href="hi.html" lang="hi" dir="ltr">हिंदी में पढ़ें</a>',
+  },
+];
+for (const p of LANG_PAGES) {
+  const graph = [ORG, { '@type': 'WebPage', '@id': BASE + p.file, url: BASE + p.file, name: p.title, description: p.desc, inLanguage: p.lang, isPartOf: { '@id': BASE + '#website' }, about: { '@id': BASE + '#app' }, dateModified: TODAY }, crumbs(p.crumb, p.file), APP,
+    { '@type': 'FAQPage', inLanguage: p.lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  const ul = a => '<ul>' + a.map(i => `<li>${i}</li>`).join('') + '</ul>';
+  const html = `${headTop.trim().replace('<html lang="en">', `<html lang="${p.lang}" dir="${p.dir}">`)}
+${seoHead(p)}
+${ld(graph)}
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+${HEADER.replace('<header class="site-header">', '<header class="site-header" dir="ltr" lang="en">')}
+<main>
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">${p.home}</a> › <span>${p.crumb}</span></nav>
+<div class="page-head"><span class="kicker">My Islam Daily</span><h1>${p.h1}</h1><p>${p.lead}</p></div>
+<div class="card article">
+<h2>${p.whatH}</h2><p>${p.what}</p>
+<h2>${p.freeH}</h2>${ul(p.free)}
+<h2>${p.proH}</h2><p>${p.proP}</p>${ul(p.pro)}
+<h2>${p.dlH}</h2><ol>${p.dl.map(i => `<li>${i}</li>`).join('')}</ol>
+<h2>${p.faqH}</h2><div class="faq">${p.faq.map(([q, a]) => `<details open><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div>
+<p>${p.other}</p>
+<div class="page-actions"><a class="btn btn-primary" href="${APK}">${ICON_DL}${p.dlBtn}</a></div>
+</div></div>
+</main>
+${FOOTER.replace('<footer class="site-footer">', '<footer class="site-footer" dir="ltr" lang="en">')}
+
+</body>
+</html>
+`;
+  write(p.file, html);
+}
+
 // ---------- existing pages ----------
 const EXISTING = {
   'index.html': { title: 'My Islam Daily: Free Namaz Tracker, Qaza & Prayer Times App (Android)', desc: 'Free Android namaz tracker and Islamic app: prayer times, adhan reminders and a qaza list. Pro adds tasbeeh, azkar, Qibla and Ramadan mode. English, Hindi, Urdu.' },
@@ -286,7 +370,7 @@ for (const [file, o] of Object.entries(EXISTING)) {
 }
 
 // ---------- sitemap, robots, llms.txt ----------
-const urls = [['', '1.0'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
+const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `<url><loc>${BASE + u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
@@ -331,6 +415,8 @@ ${FREE_LIST.map(s => '- ' + s).join('\n')}
 ${PRO_LIST.map(s => '- ' + s).join('\n')}
 
 ## Pages
+- [Hindi page (हिंदी)](${BASE}hi.html)
+- [Urdu page (اردو)](${BASE}ur.html)
 - [Namaz tracker app](${BASE}namaz-tracker-app.html)
 - [Qaza tracker app](${BASE}qaza-tracker-app.html)
 - [Prayer times app for India and Pakistan](${BASE}prayer-times-app-india-pakistan.html)
