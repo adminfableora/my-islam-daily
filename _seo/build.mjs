@@ -239,7 +239,7 @@ PAGES.push(
 <h2>Why does Android show a warning?</h2>
 <p>My Islam Daily is installed from this website, not from the Play Store, so Android shows its normal "unknown app" message for any app from outside the Play Store. You can scan the app with Google Play Protect: open the <b>Play Store</b> app, tap your profile picture, then <b>Play Protect → Scan</b>.</p>
 <h2>Check the file</h2>
-<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li></ul>
+<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li><li>Scanned on VirusTotal: <a href="https://www.virustotal.com/gui/file/28a6d0bd3104b4426b93a4a961fd6dd061d18b6b71bba725402fdea1e779e5e4" target="_blank" rel="noopener">0 detections</a> (6 Dec 2026)</li></ul>
 <p>Only download My Islam Daily from this website or from <a href="https://github.com/adminfableora/my-islam-daily/releases">our official GitHub releases</a>. Copies on other sites may be old or changed.</p>
 <h2>What you get</h2>${li(FREE_LIST)}
 <h2>Updating</h2><p>To update, download the new APK from this page and install it over the old one. Your prayer record stays on your phone.</p>`,
