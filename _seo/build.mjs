@@ -8,6 +8,7 @@ const IG = 'https://www.instagram.com/myislamdaily.app/';
 const YT = 'https://www.youtube.com/@MyIslamDaily-app';
 const PIN = 'https://www.pinterest.com/myislamdaily/';
 const THREADS = 'https://www.threads.com/@myislamdaily.app';
+const FB = 'https://www.facebook.com/profile.php?id=61597415664838';
 // Set to true once the Play Store page is public, then run this script again.
 const PLAY_LIVE = false;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app';
@@ -15,7 +16,7 @@ const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app
 const INDUS = '';
 const VERSION = '1.2.1';
 const TODAY = new Date().toISOString().slice(0, 10);
-const SAME_AS = [IG, YT, PIN, THREADS, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
+const SAME_AS = [IG, YT, FB, PIN, THREADS, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
 
 const DESC_LONG = 'My Islam Daily is a free Android namaz (prayer) tracker for Muslims in India and Pakistan. It shows prayer times for your city, sends prayer reminders with your own adhan, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers to make up. It works in English, Hindi and Urdu with no ads and no account needed. An optional Pro plan adds a qaza planner, tasbeeh counter, azkar and duas, Qibla compass, Ramadan mode with Sehri and Iftar times, family mode and more.';
 
@@ -39,6 +40,7 @@ const FOOTER = `<footer class="site-footer"><div class="wrap">
 <a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
 <a href="${IG}" target="_blank" rel="noopener me">Instagram</a>
 <a href="${YT}" target="_blank" rel="noopener me">YouTube</a>
+<a href="${FB}" target="_blank" rel="noopener me">Facebook</a>
 <a href="${PIN}" target="_blank" rel="noopener me">Pinterest</a>
 <a href="${THREADS}" target="_blank" rel="noopener me">Threads</a>
 </nav></div></footer>`;
@@ -299,7 +301,7 @@ const FAQ = [
   ['How do I download My Islam Daily?', 'On your Android phone, open the My Islam Daily website and tap Download for Android. The file is about 48 MB and needs Android 7.0 or newer. Open it and tap Install.'],
   ['Is there an iPhone version?', 'Not yet. My Islam Daily is available for Android only.'],
   ['Is My Islam Daily on the Google Play Store?', 'Not yet. Download it free from the official website or from the official GitHub releases page. The download page shows the file checksum and explains why Android asks before installing an app from outside the Play Store.'],
-  ['Where can I follow My Islam Daily?', 'The official accounts are Instagram @myislamdaily.app, YouTube @MyIslamDaily-app, Pinterest (pinterest.com/myislamdaily) and Threads @myislamdaily.app.'],
+  ['Where can I follow My Islam Daily?', 'The official accounts are Instagram @myislamdaily.app, YouTube @MyIslamDaily-app, Facebook (the My Islam Daily page), Pinterest (pinterest.com/myislamdaily) and Threads @myislamdaily.app.'],
   ['Which languages does the app support?', 'English, Hindi (हिन्दी) and Urdu (اردو). You can switch at any time in Settings.'],
   ['How are the prayer times calculated?', 'On your phone, from your location, using the calculation method commonly followed in your region. If your masjid\'s times differ a little, you can move any prayer a few minutes earlier or later in Settings.'],
   ['How does the qaza tracker work?', 'When you mark a prayer as missed, it is added to your qaza list with its date. You can also add older missed prayers in bulk by years and months. Tick each one when you make it up. Pro adds a qaza planner with a daily goal.'],
@@ -483,6 +485,7 @@ Official name: My Islam Daily (earlier called "Namaz Tracker"). Android package:
 - Download (Android APK, about 48 MB, Android 7.0+): ${APK}
 ${PLAY_LIVE ? `- Google Play: ${PLAY}\n` : ''}${INDUS ? `- Indus Appstore: ${INDUS}\n` : ''}- Instagram: ${IG} (@myislamdaily.app)
 - YouTube: ${YT} (@MyIslamDaily-app)
+- Facebook: ${FB}
 - Pinterest: ${PIN}
 - Threads: ${THREADS} (@myislamdaily.app)
 - Daily reminders feed (RSS): ${BASE}feed.xml
