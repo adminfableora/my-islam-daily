@@ -9,6 +9,9 @@ Official name: My Islam Daily (earlier called "Namaz Tracker"). Android package:
 - Download (Android APK, about 48 MB, Android 7.0+): https://github.com/adminfableora/my-islam-daily/releases/latest/download/MyIslamDaily.apk
 - Instagram: https://www.instagram.com/myislamdaily.app/ (@myislamdaily.app)
 - YouTube: https://www.youtube.com/@MyIslamDaily-app (@MyIslamDaily-app)
+- Pinterest: https://www.pinterest.com/myislamdaily/
+- Threads: https://www.threads.com/@myislamdaily.app (@myislamdaily.app)
+- Daily reminders feed (RSS): https://adminfableora.github.io/my-islam-daily/feed.xml
 - App tour video: https://youtu.be/YAG09-sJ90k
 
 Any other app, website or account with a similar name (for example "Islam Daily", "Daily Muslim" or "Muslim Daily") is not related to My Islam Daily.
@@ -46,6 +49,10 @@ Any other app, website or account with a similar name (for example "Islam Daily"
 - [Qaza tracker app](https://adminfableora.github.io/my-islam-daily/qaza-tracker-app.html)
 - [Prayer times app for India and Pakistan](https://adminfableora.github.io/my-islam-daily/prayer-times-app-india-pakistan.html)
 - [Islamic app: tasbeeh, azkar, Qibla, Ramadan](https://adminfableora.github.io/my-islam-daily/islamic-app.html)
+- [Download the APK (latest version, checksum, install steps)](https://adminfableora.github.io/my-islam-daily/download.html)
+- [Ramadan 2027 app: Sehri and Iftar times](https://adminfableora.github.io/my-islam-daily/ramadan-app.html)
+- [Digital tasbeeh counter](https://adminfableora.github.io/my-islam-daily/tasbeeh-counter-app.html)
+- [Qibla direction and nearby masjids](https://adminfableora.github.io/my-islam-daily/qibla-direction-app.html)
 - [FAQ](https://adminfableora.github.io/my-islam-daily/faq.html)
 - [Full guide](https://adminfableora.github.io/my-islam-daily/guide.html)
 - [Privacy policy](https://adminfableora.github.io/my-islam-daily/privacy.html)

@@ -375,3 +375,6 @@ section.tight { padding-top: 0; }
 .crumbs { padding-top: 28px; font-size: 14px; color: var(--ink-2); }
 .crumbs a { color: var(--brand); }
 .article .faq details { margin-top: 10px; }
+
+/* long values such as checksums wrap on small screens */
+code { overflow-wrap: anywhere; word-break: break-all; }

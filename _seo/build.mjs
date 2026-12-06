@@ -6,12 +6,16 @@ const BASE = 'https://adminfableora.github.io/my-islam-daily/';
 const APK = 'https://github.com/adminfableora/my-islam-daily/releases/latest/download/MyIslamDaily.apk';
 const IG = 'https://www.instagram.com/myislamdaily.app/';
 const YT = 'https://www.youtube.com/@MyIslamDaily-app';
+const PIN = 'https://www.pinterest.com/myislamdaily/';
+const THREADS = 'https://www.threads.com/@myislamdaily.app';
 // Set to true once the Play Store page is public, then run this script again.
 const PLAY_LIVE = false;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app';
+// Paste the public Indus Appstore listing URL here once it is approved, then run this script again.
+const INDUS = '';
 const VERSION = '1.2.1';
 const TODAY = new Date().toISOString().slice(0, 10);
-const SAME_AS = [IG, YT, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : [])];
+const SAME_AS = [IG, YT, PIN, THREADS, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
 
 const DESC_LONG = 'My Islam Daily is a free Android namaz (prayer) tracker for Muslims in India and Pakistan. It shows prayer times for your city, sends prayer reminders with your own adhan, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers to make up. It works in English, Hindi and Urdu with no ads and no account needed. An optional Pro plan adds a qaza planner, tasbeeh counter, azkar and duas, Qibla compass, Ramadan mode with Sehri and Iftar times, family mode and more.';
 
@@ -30,11 +34,13 @@ const FOOTER = `<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="34" height="34">My Islam Daily</a>
 <p>My Islam Daily is a product of Fableora.<br>Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
 <nav class="footer-links" aria-label="Footer">
-<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a>
+<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="download.html">Download</a>
 <a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
 <a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
 <a href="${IG}" target="_blank" rel="noopener me">Instagram</a>
 <a href="${YT}" target="_blank" rel="noopener me">YouTube</a>
+<a href="${PIN}" target="_blank" rel="noopener me">Pinterest</a>
+<a href="${THREADS}" target="_blank" rel="noopener me">Threads</a>
 </nav></div></footer>`;
 
 const ORG = {
@@ -98,6 +104,7 @@ ${hreflang(file)}<title>${esc(title)}</title>
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${img}">
 <link rel="apple-touch-icon" href="img/logo-512.png">
+<link rel="alternate" type="application/rss+xml" title="My Islam Daily – daily reminders" href="${BASE}feed.xml">
 <!--/seo-->`;
 }
 
@@ -127,7 +134,7 @@ const cta = `<div class="page-actions">
 <a class="btn btn-ghost" href="guide.html">Read the guide</a>
 <a class="btn btn-ghost" href="faq.html">FAQ</a>
 </div>`;
-const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['faq.html', 'Questions and answers']];
+const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['ramadan-app.html', 'Ramadan 2027 app: Sehri and Iftar times'], ['tasbeeh-counter-app.html', 'Digital tasbeeh counter'], ['qibla-direction-app.html', 'Qibla direction and nearby masjids'], ['download.html', 'Download the APK'], ['faq.html', 'Questions and answers']];
 const related = self => '<h2>Read more</h2><ul>' + RELATED.filter(([f]) => f !== self).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('') + '</ul>';
 
 const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'English, Hindi and Urdu; no ads; no account needed'];
@@ -208,11 +215,91 @@ const PAGES = [
   },
 ];
 
+// ---------- feature and download pages (added 2026-12-06) ----------
+const APK_SIZE = '50,532,686 bytes (about 48 MB)';
+const APK_SHA = '28a6d0bd3104b4426b93a4a961fd6dd061d18b6b71bba725402fdea1e779e5e4';
+PAGES.push(
+  {
+    file: 'download.html', crumb: 'Download APK',
+    title: `Download My Islam Daily APK (v${VERSION}) – Free Namaz Tracker for Android`,
+    desc: `Download the latest My Islam Daily APK, version ${VERSION}, free and safe from the official website. Install steps, file checksum and why Android shows a warning.`,
+    h1: `Download My Islam Daily for Android (v${VERSION})`,
+    lead: 'The official, free download. No ads, no account needed. Works on Android 7.0 or newer.',
+    body: `<p><a class="btn btn-primary" href="${APK}">${ICON_DL}Download APK (v${VERSION})</a></p>
+<h2>How to install</h2>
+<ol><li>Tap <b>Download APK</b> above and wait for the file to finish (about 48 MB).</li>
+<li>Open the downloaded file and tap <b>Install</b>.</li>
+<li>If Android asks, allow your browser to install apps, then tap <b>Install</b> again.</li>
+<li>Open My Islam Daily, choose English, Hindi or Urdu, set your location and allow notifications.</li></ol>
+<h2>Why does Android show a warning?</h2>
+<p>My Islam Daily is installed from this website, not from the Play Store, so Android shows its normal "unknown app" message for any app from outside the Play Store. You can scan the app with Google Play Protect: open the <b>Play Store</b> app, tap your profile picture, then <b>Play Protect → Scan</b>.</p>
+<h2>Check the file</h2>
+<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li></ul>
+<p>Only download My Islam Daily from this website or from <a href="https://github.com/adminfableora/my-islam-daily/releases">our official GitHub releases</a>. Copies on other sites may be old or changed.</p>
+<h2>What you get</h2>${li(FREE_LIST)}
+<h2>Updating</h2><p>To update, download the new APK from this page and install it over the old one. Your prayer record stays on your phone.</p>`,
+  },
+  {
+    file: 'ramadan-app.html', crumb: 'Ramadan app',
+    title: 'Ramadan 2027 App: Sehri and Iftar Times, Fasting and Taraweeh Tracker · My Islam Daily',
+    desc: 'Get ready for Ramadan 2027 with My Islam Daily: Sehri and Iftar countdown for your city, fasting and Taraweeh tracking, and prayer reminders. Android, in English, Hindi and Urdu.',
+    h1: 'A Ramadan app for Sehri, Iftar and every prayer',
+    lead: 'Ramadan 1448 is expected to begin around 8–9 February 2027, depending on the moon sighting where you live.',
+    body: `<h2>Ramadan mode</h2>
+<p>When Ramadan begins, My Islam Daily switches on <b>Ramadan mode</b> by itself. The Today tab then shows when <b>Sehri ends</b> and when it is <b>Iftar</b> for your city, with a countdown, alongside the five daily prayers. You can also switch it on yourself from Tools.</p>
+<h2>Track your fasts and Taraweeh</h2>
+<p>Tick each day's fast, mark Taraweeh, and count the Quran pages you read, all on the Today tab. Your history shows how the month is going.</p>
+<h2>Prayer times and reminders</h2>
+<p>Prayer times are worked out on your phone for your location, with the method commonly followed in your region, and you can adjust any time to match your masjid. Reminders arrive at each prayer time with your own adhan or ringtone.</p>
+<h2>Moon sighting and the Hijri date</h2>
+<p>The Islamic calendar in the app follows local moon sighting. In India and Pakistan the month often starts a day after Saudi Arabia; if your date is off by a day, adjust it in <b>Settings → Hijri date correction</b>.</p>
+<h2>Free and Pro</h2>
+<p>Prayer times, reminders and prayer tracking are free. Ramadan mode is part of Pro: try it free for 7 days, then pay once (₹99 for 30 days, which covers the whole month, or ₹699 for 365 days). Nothing renews automatically.</p>`,
+  },
+  {
+    file: 'tasbeeh-counter-app.html', crumb: 'Tasbeeh counter',
+    title: 'Digital Tasbeeh Counter App for Android · My Islam Daily',
+    desc: 'A simple digital tasbeeh counter in the My Islam Daily app: count 33, 99, 100 or without limit, see today\'s count and your total. Plus morning and evening azkar. English, Hindi, Urdu.',
+    h1: 'A digital tasbeeh counter that keeps your count',
+    lead: 'Tap anywhere on the screen to count your dhikr. <span lang="hi">तस्बीह</span> · <span lang="ur" dir="rtl">تسبیح</span>',
+    body: `<h2>How the tasbeeh works</h2>
+<ul><li>Open <b>Tools → Digital tasbeeh</b>.</li>
+<li>Choose <b>33</b>, <b>99</b>, <b>100</b> or no limit (∞). With 33, you count 33, 33 and 34, which makes 100.</li>
+<li>Tap anywhere on the screen to count. <b>Reset</b> starts over.</li>
+<li>See today's count and your total.</li></ul>
+<h2>Azkar and daily duas</h2>
+<p>A checklist for the <b>morning</b>, the <b>evening</b> and <b>after salah</b>. Tick each one as you read it; the top shows how many are done.</p>
+<h2>Free and Pro</h2>
+<p>The tasbeeh and azkar are part of My Islam Daily Pro, which you can try free for 7 days. The app's prayer times, reminders, prayer tracking and qaza list are free.</p>
+<h2>Free features</h2>${li(FREE_LIST)}`,
+  },
+  {
+    file: 'qibla-direction-app.html', crumb: 'Qibla direction',
+    title: 'Qibla Direction App with Compass and Nearby Masjids · My Islam Daily',
+    desc: 'Find the Qibla direction from where you are with the My Islam Daily compass, and find masjids near you on a map. Android app in English, Hindi and Urdu.',
+    h1: 'Find the Qibla and nearby masjids',
+    lead: 'A Qibla compass that works from your location. <span lang="hi">क़िबला</span> · <span lang="ur" dir="rtl">قبلہ</span>',
+    body: `<h2>How to use the Qibla compass</h2>
+<ol><li>Make sure your location is set in the app.</li>
+<li>Open <b>Tools → Qibla compass &amp; nearby masjids</b>.</li>
+<li>Hold your phone flat. The mosque icon points to the Qibla; turn until it is at the top.</li>
+<li>No compass sensor? Point the top of the phone north instead.</li>
+<li>If the reading seems stuck, move the phone in a figure 8 to calibrate it.</li></ol>
+<h2>Nearby masjids</h2>
+<p>Tap <b>Find nearby masjids</b> to see masjids around you on a map. You can also save your masjid's jama'at times and get a reminder before each.</p>
+<h2>Free and Pro</h2>
+<p>The Qibla compass and nearby masjids are part of My Islam Daily Pro, which you can try free for 7 days. Prayer times, reminders, prayer tracking and the qaza list are free.</p>
+<h2>Free features</h2>${li(FREE_LIST)}`,
+  },
+);
+
 const FAQ = [
   ['What is My Islam Daily?', 'My Islam Daily is a free Android app for Muslims that shows prayer times for your city, sends prayer reminders, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers. It works in English, Hindi and Urdu, with no ads.'],
   ['Is My Islam Daily free?', 'Yes. Prayer times, reminders, prayer tracking, the qaza list, 30 days of history and two widgets are free, with no ads. Pro is optional: try it free for 7 days, then pay once ₹99 for 30 days or ₹699 for 365 days. Nothing renews automatically.'],
   ['How do I download My Islam Daily?', 'On your Android phone, open the My Islam Daily website and tap Download for Android. The file is about 48 MB and needs Android 7.0 or newer. Open it and tap Install.'],
   ['Is there an iPhone version?', 'Not yet. My Islam Daily is available for Android only.'],
+  ['Is My Islam Daily on the Google Play Store?', 'Not yet. Download it free from the official website or from the official GitHub releases page. The download page shows the file checksum and explains why Android asks before installing an app from outside the Play Store.'],
+  ['Where can I follow My Islam Daily?', 'The official accounts are Instagram @myislamdaily.app, YouTube @MyIslamDaily-app, Pinterest (pinterest.com/myislamdaily) and Threads @myislamdaily.app.'],
   ['Which languages does the app support?', 'English, Hindi (हिन्दी) and Urdu (اردو). You can switch at any time in Settings.'],
   ['How are the prayer times calculated?', 'On your phone, from your location, using the calculation method commonly followed in your region. If your masjid\'s times differ a little, you can move any prayer a few minutes earlier or later in Settings.'],
   ['How does the qaza tracker work?', 'When you mark a prayer as missed, it is added to your qaza list with its date. You can also add older missed prayers in bulk by years and months. Tick each one when you make it up. Pro adds a qaza planner with a daily goal.'],
@@ -370,7 +457,7 @@ for (const [file, o] of Object.entries(EXISTING)) {
 }
 
 // ---------- sitemap, robots, llms.txt ----------
-const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
+const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `<url><loc>${BASE + u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
@@ -394,8 +481,11 @@ Official name: My Islam Daily (earlier called "Namaz Tracker"). Android package:
 ## Official links
 - Website: ${BASE}
 - Download (Android APK, about 48 MB, Android 7.0+): ${APK}
-${PLAY_LIVE ? `- Google Play: ${PLAY}\n` : ''}- Instagram: ${IG} (@myislamdaily.app)
+${PLAY_LIVE ? `- Google Play: ${PLAY}\n` : ''}${INDUS ? `- Indus Appstore: ${INDUS}\n` : ''}- Instagram: ${IG} (@myislamdaily.app)
 - YouTube: ${YT} (@MyIslamDaily-app)
+- Pinterest: ${PIN}
+- Threads: ${THREADS} (@myislamdaily.app)
+- Daily reminders feed (RSS): ${BASE}feed.xml
 - App tour video: https://youtu.be/YAG09-sJ90k
 
 Any other app, website or account with a similar name (for example "Islam Daily", "Daily Muslim" or "Muslim Daily") is not related to My Islam Daily.
@@ -421,6 +511,10 @@ ${PRO_LIST.map(s => '- ' + s).join('\n')}
 - [Qaza tracker app](${BASE}qaza-tracker-app.html)
 - [Prayer times app for India and Pakistan](${BASE}prayer-times-app-india-pakistan.html)
 - [Islamic app: tasbeeh, azkar, Qibla, Ramadan](${BASE}islamic-app.html)
+- [Download the APK (latest version, checksum, install steps)](${BASE}download.html)
+- [Ramadan 2027 app: Sehri and Iftar times](${BASE}ramadan-app.html)
+- [Digital tasbeeh counter](${BASE}tasbeeh-counter-app.html)
+- [Qibla direction and nearby masjids](${BASE}qibla-direction-app.html)
 - [FAQ](${BASE}faq.html)
 - [Full guide](${BASE}guide.html)
 - [Privacy policy](${BASE}privacy.html)
