@@ -1,0 +1,24 @@
+name: Daily social robot
+on:
+  schedule:
+    - cron: '30 8 * * *'   # 14:00 IST every day
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node social/daily.mjs
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      - name: Commit feed and posted log
+        run: |
+          git config user.name "social-robot"
+          git config user.email "social-robot@users.noreply.github.com"
+          git add feed.xml social/posted.json
+          git diff --cached --quiet || (git commit -m "Daily social update" && git push)
