@@ -10,6 +10,7 @@ Official name: My Islam Daily (earlier called "Namaz Tracker"). Android package:
 - Instagram: https://www.instagram.com/myislamdaily.app/ (@myislamdaily.app)
 - YouTube: https://www.youtube.com/@MyIslamDaily-app (@MyIslamDaily-app)
 - Facebook: https://www.facebook.com/profile.php?id=61597415664838
+- X (Twitter): https://x.com/myislamdaily (@myislamdaily)
 - Pinterest: https://www.pinterest.com/myislamdaily/
 - Threads: https://www.threads.com/@myislamdaily.app (@myislamdaily.app)
 - Daily reminders feed (RSS): https://adminfableora.github.io/my-islam-daily/feed.xml
