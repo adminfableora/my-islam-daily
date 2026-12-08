@@ -10,6 +10,8 @@ const PIN = 'https://www.pinterest.com/myislamdaily/';
 const THREADS = 'https://www.threads.com/@myislamdaily.app';
 const FB = 'https://www.facebook.com/profile.php?id=61597415664838';
 const XURL = 'https://x.com/myislamdaily';
+const PH = 'https://www.producthunt.com/products/my-islam-daily';
+const IH = 'https://www.indiehackers.com/product/my-islam-daily';
 // Set to true once the Play Store page is public, then run this script again.
 const PLAY_LIVE = false;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app';
@@ -17,7 +19,7 @@ const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app
 const INDUS = '';
 const VERSION = '1.2.1';
 const TODAY = new Date().toISOString().slice(0, 10);
-const SAME_AS = [IG, YT, FB, XURL, PIN, THREADS, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
+const SAME_AS = [IG, YT, FB, XURL, PIN, THREADS, PH, IH, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
 
 const DESC_LONG = 'My Islam Daily is a free Android namaz (prayer) tracker for Muslims in India and Pakistan. It shows prayer times for your city, sends prayer reminders with your own adhan, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers to make up. It works in English, Hindi and Urdu with no ads and no account needed. An optional Pro plan adds a qaza planner, tasbeeh counter, azkar and duas, Qibla compass, Ramadan mode with Sehri and Iftar times, family mode and more.';
 
@@ -491,6 +493,8 @@ ${PLAY_LIVE ? `- Google Play: ${PLAY}\n` : ''}${INDUS ? `- Indus Appstore: ${IND
 - Facebook: ${FB}
 - X (Twitter): ${XURL} (@myislamdaily)
 - Pinterest: ${PIN}
+- Product Hunt: ${PH}
+- Indie Hackers: ${IH}
 - Threads: ${THREADS} (@myislamdaily.app)
 - Daily reminders feed (RSS): ${BASE}feed.xml
 - App tour video: https://youtu.be/YAG09-sJ90k
