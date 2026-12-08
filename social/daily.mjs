@@ -10,11 +10,19 @@ const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); //
 const due = items.filter((x) => x.date <= today).sort((a, b) => b.date.localeCompare(a.date));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clean = (c) => c.split('\n\n')[0];
+// Pinterest pin title: "<title> | <tag>", max 100 chars
+const pinTitle = (x) => {
+  const t = `${x.title} ${clean(x.caption)}`;
+  const tag = /ramadan/i.test(t) ? 'Ramadan 2027' : /^(the dua for|rabb)/i.test(x.title) ? 'Dua from the Quran' : 'Islamic reminder';
+  const max = 100 - tag.length - 3;
+  const base = x.title.length > max ? x.title.slice(0, max - 1).trimEnd() + '…' : x.title;
+  return `${base} | ${tag}`;
+};
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>
 <title>My Islam Daily – daily reminders</title><link>${SITE}</link><description>Daily Islamic reminders and prayer tips from My Islam Daily, a free prayer tracker app for Android.</description><language>en</language>
-${due.slice(0, 60).map((x) => `<item><title>${esc(x.title)}</title><link>${SITE}?p=${x.id}</link><guid isPermaLink="false">${x.id}</guid>
-<pubDate>${new Date(x.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(clean(x.caption))}</description>
+${due.slice(0, 60).map((x) => `<item><title>${esc(pinTitle(x))}</title><link>${SITE}?p=${x.id}</link><guid isPermaLink="false">${x.id}</guid>
+<pubDate>${new Date(x.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(clean(x.caption) + ' — Free namaz tracker app: My Islam Daily')}</description>
 <enclosure url="${SITE}${x.image}" type="image/jpeg" length="0"/><media:content url="${SITE}${x.image}" medium="image" type="image/jpeg"/></item>`).join('\n')}
 </channel></rss>
 `;
