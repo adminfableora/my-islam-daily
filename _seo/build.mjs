@@ -17,7 +17,7 @@ const PLAY_LIVE = false;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app';
 // Paste the public Indus Appstore listing URL here once it is approved, then run this script again.
 const INDUS = '';
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 const TODAY = new Date().toISOString().slice(0, 10);
 const SAME_AS = [IG, YT, FB, XURL, PIN, THREADS, PH, IH, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
 
@@ -61,7 +61,7 @@ const APP = {
   description: DESC_LONG, url: BASE, image: BASE + 'img/og.png',
   screenshot: ['today', 'tools', 'tasbeeh'].map(n => BASE + `img/${n}.webp`),
   applicationCategory: 'LifestyleApplication', applicationSubCategory: 'Islamic prayer tracker',
-  operatingSystem: 'Android 7.0 or later', softwareVersion: VERSION, fileSize: '48 MB',
+  operatingSystem: 'Android 7.0 or later', softwareVersion: VERSION, fileSize: '70 MB',
   inLanguage: ['en', 'hi', 'ur'], countriesSupported: ['IN', 'PK'],
   downloadUrl: PLAY_LIVE ? PLAY : APK, installUrl: PLAY_LIVE ? PLAY : APK,
   isAccessibleForFree: true,
@@ -223,8 +223,8 @@ const PAGES = [
 ];
 
 // ---------- feature and download pages (added 2026-12-06) ----------
-const APK_SIZE = '50,532,686 bytes (about 48 MB)';
-const APK_SHA = '28a6d0bd3104b4426b93a4a961fd6dd061d18b6b71bba725402fdea1e779e5e4';
+const APK_SIZE = '73,869,134 bytes (about 70 MB)';
+const APK_SHA = '3eaf04868d469d6e74ea4e2e01eff91c24b1327c392930fdfc646aa6a2c5d8e8';
 PAGES.push(
   {
     file: 'download.html', crumb: 'Download APK',
@@ -234,16 +234,17 @@ PAGES.push(
     lead: 'The official, free download. No ads, no account needed. Works on Android 7.0 or newer.',
     body: `<p><a class="btn btn-primary" href="${APK}">${ICON_DL}Download APK (v${VERSION})</a></p>
 <h2>How to install</h2>
-<ol><li>Tap <b>Download APK</b> above and wait for the file to finish (about 48 MB).</li>
+<ol><li>Tap <b>Download APK</b> above and wait for the file to finish (about 70 MB).</li>
 <li>Open the downloaded file and tap <b>Install</b>.</li>
 <li>If Android asks, allow your browser to install apps, then tap <b>Install</b> again.</li>
 <li>Open My Islam Daily, choose English, Hindi or Urdu, set your location and allow notifications.</li></ol>
 <h2>Why does Android show a warning?</h2>
 <p>My Islam Daily is installed from this website, not from the Play Store, so Android shows its normal "unknown app" message for any app from outside the Play Store. You can scan the app with Google Play Protect: open the <b>Play Store</b> app, tap your profile picture, then <b>Play Protect → Scan</b>.</p>
 <h2>Check the file</h2>
-<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li><li>Scanned on VirusTotal: <a href="https://www.virustotal.com/gui/file/28a6d0bd3104b4426b93a4a961fd6dd061d18b6b71bba725402fdea1e779e5e4" target="_blank" rel="noopener">0 detections</a> (6 Dec 2026)</li></ul>
+<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li><li>Scanned on VirusTotal: <a href="https://www.virustotal.com/gui/file/3eaf04868d469d6e74ea4e2e01eff91c24b1327c392930fdfc646aa6a2c5d8e8" target="_blank" rel="noopener">0 detections</a> (10 Dec 2026)</li></ul>
 <p>Only download My Islam Daily from this website or from <a href="https://github.com/adminfableora/my-islam-daily/releases">our official GitHub releases</a>. Copies on other sites may be old or changed.</p>
 <h2>What you get</h2>${li(FREE_LIST)}
+<h2>What's new in ${VERSION}</h2><ul><li><b>Quran (free):</b> full Quran with English, Hindi and Urdu translation, 12 reciters, bookmarks, khatam goal and hifz helper. Quran is now a tab in the bottom bar.</li><li><b>Ramadan:</b> sehri and iftar alarms, fasting tracker, missed-fast counter and duas with hadith sources.</li><li>Jumu'ah reminder, Islamic date reminders, Fajr-on-time badges.</li><li>Share your streak or a dua as a picture, zakat calculator and masjid finder.</li></ul>
 <h2>Updating</h2><p>To update, download the new APK from this page and install it over the old one. Your prayer record stays on your phone.</p>`,
   },
   {
@@ -303,7 +304,7 @@ PAGES.push(
 const FAQ = [
   ['What is My Islam Daily?', 'My Islam Daily is a free Android app for Muslims that shows prayer times for your city, sends prayer reminders, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers. It works in English, Hindi and Urdu, with no ads.'],
   ['Is My Islam Daily free?', 'Yes. Prayer times, reminders, prayer tracking, the qaza list, 30 days of history and two widgets are free, with no ads. Pro is optional: try it free for 7 days, then pay once ₹99 for 30 days or ₹699 for 365 days. Nothing renews automatically.'],
-  ['How do I download My Islam Daily?', 'On your Android phone, open the My Islam Daily website and tap Download for Android. The file is about 48 MB and needs Android 7.0 or newer. Open it and tap Install.'],
+  ['How do I download My Islam Daily?', 'On your Android phone, open the My Islam Daily website and tap Download for Android. The file is about 70 MB and needs Android 7.0 or newer. Open it and tap Install.'],
   ['Is there an iPhone version?', 'Not yet. My Islam Daily is available for Android only.'],
   ['Is My Islam Daily on the Google Play Store?', 'Not yet. Download it free from the official website or from the official GitHub releases page. The download page shows the file checksum and explains why Android asks before installing an app from outside the Play Store.'],
   ['Where can I follow My Islam Daily?', 'The official accounts are Instagram @myislamdaily.app, YouTube @MyIslamDaily-app, Facebook (the My Islam Daily page), X @myislamdaily, Pinterest (pinterest.com/myislamdaily) and Threads @myislamdaily.app.'],
@@ -378,7 +379,7 @@ const LANG_PAGES = [
     proP: 'Pro ज़रूरी नहीं है। 7 दिन फ्री आज़माएँ, फिर एक बार पेमेंट करें: 30 दिन के लिए ₹99 या 365 दिन के लिए ₹699। अपने आप रिन्यू नहीं होता।',
     pro: ['क़ज़ा प्लानर, रोज़ के लक्ष्य के साथ', 'डिजिटल तस्बीह', 'अज़कार और रोज़ की दुआएँ', 'क़िबला कम्पास और आस-पास की मस्जिदें', 'रमज़ान मोड: सहरी और इफ़्तार के समय', 'फ़ैमिली मोड और अकाउंटेबिलिटी पार्टनर', 'फ़ज्र का तेज़ अलार्म और नमाज़ के दौरान ऑटो-साइलेंट'],
     dlH: 'डाउनलोड कैसे करें',
-    dl: ['इस पेज पर “फ्री डाउनलोड करें” दबाएँ (फ़ाइल लगभग 48 MB, Android 7.0 या नया)।', 'डाउनलोड हुई फ़ाइल खोलें और Install दबाएँ। फ़ोन पूछे तो ब्राउज़र से ऐप इंस्टॉल करने की इजाज़त दें।', 'ऐप खोलें, भाषा में हिंदी चुनें, अपनी जगह चुनें और नोटिफ़िकेशन की इजाज़त दें।'],
+    dl: ['इस पेज पर “फ्री डाउनलोड करें” दबाएँ (फ़ाइल लगभग 70 MB, Android 7.0 या नया)।', 'डाउनलोड हुई फ़ाइल खोलें और Install दबाएँ। फ़ोन पूछे तो ब्राउज़र से ऐप इंस्टॉल करने की इजाज़त दें।', 'ऐप खोलें, भाषा में हिंदी चुनें, अपनी जगह चुनें और नोटिफ़िकेशन की इजाज़त दें।'],
     faqH: 'आम सवाल',
     faq: [['क्या My Islam Daily फ्री है?', 'हाँ। नमाज़ के समय, रिमाइंडर, ट्रैकिंग, क़ज़ा लिस्ट और 30 दिन की हिस्ट्री फ्री हैं, बिना विज्ञापन। Pro अपनी मर्ज़ी से है।'], ['नमाज़ के समय कैसे तय होते हैं?', 'आपकी जगह के हिसाब से, उसी तरीक़े से जो आपके इलाक़े में आम तौर पर माना जाता है। अगर आपकी मस्जिद का समय थोड़ा अलग है, तो सेटिंग्स में किसी भी नमाज़ को कुछ मिनट आगे-पीछे कर सकते हैं।'], ['मेरी नमाज़ों का रिकॉर्ड कौन देख सकता है?', 'सिर्फ़ आप। बिना अकाउंट के आपका रिकॉर्ड आपके फ़ोन से बाहर नहीं जाता।'], ['क्या यह iPhone के लिए है?', 'अभी नहीं। My Islam Daily सिर्फ़ Android के लिए है।']],
     dlBtn: 'फ्री डाउनलोड करें', other: '<a href="index.html" lang="en">Read in English</a> · <a href="ur.html" lang="ur" dir="rtl">اردو میں پڑھیں</a>',
@@ -398,7 +399,7 @@ const LANG_PAGES = [
     proP: 'Pro لازمی نہیں۔ 7 دن مفت آزمائیں، پھر ایک بار ادائیگی کریں: 30 دن کے لیے ₹99 یا 365 دن کے لیے ₹699۔ خود بخود رینیو نہیں ہوتا۔',
     pro: ['قضا پلانر، روزانہ کے ہدف کے ساتھ', 'ڈیجیٹل تسبیح', 'اذکار اور روزمرہ کی دعائیں', 'قبلہ کمپاس اور قریبی مساجد', 'رمضان موڈ: سحری اور افطار کے اوقات', 'فیملی موڈ اور احتساب پارٹنر', 'فجر کا مضبوط الارم اور نماز کے دوران آٹو سائلنٹ'],
     dlH: 'ڈاؤن لوڈ کیسے کریں',
-    dl: ['اس صفحے پر ”مفت ڈاؤن لوڈ کریں“ دبائیں (فائل تقریباً 48 MB، اینڈرائیڈ 7.0 یا نیا)۔', 'ڈاؤن لوڈ شدہ فائل کھولیں اور Install دبائیں۔ اگر فون پوچھے تو براؤزر سے ایپ انسٹال کرنے کی اجازت دیں۔', 'ایپ کھولیں، زبان میں اردو منتخب کریں، اپنی جگہ منتخب کریں اور نوٹیفکیشن کی اجازت دیں۔'],
+    dl: ['اس صفحے پر ”مفت ڈاؤن لوڈ کریں“ دبائیں (فائل تقریباً 70 MB، اینڈرائیڈ 7.0 یا نیا)۔', 'ڈاؤن لوڈ شدہ فائل کھولیں اور Install دبائیں۔ اگر فون پوچھے تو براؤزر سے ایپ انسٹال کرنے کی اجازت دیں۔', 'ایپ کھولیں، زبان میں اردو منتخب کریں، اپنی جگہ منتخب کریں اور نوٹیفکیشن کی اجازت دیں۔'],
     faqH: 'عام سوالات',
     faq: [['کیا My Islam Daily مفت ہے؟', 'جی ہاں۔ نماز کے اوقات، یاد دہانی، ٹریکنگ، قضا کی فہرست اور 30 دن کی ہسٹری مفت ہیں، بغیر اشتہارات کے۔ Pro اختیاری ہے۔'], ['نماز کے اوقات کیسے طے ہوتے ہیں؟', 'آپ کی جگہ کے مطابق، اسی طریقے سے جو آپ کے علاقے میں عام طور پر رائج ہے۔ اگر آپ کی مسجد کا وقت تھوڑا مختلف ہے تو سیٹنگز میں کسی بھی نماز کو چند منٹ آگے پیچھے کر سکتے ہیں۔'], ['میری نمازوں کا ریکارڈ کون دیکھ سکتا ہے؟', 'صرف آپ۔ اکاؤنٹ کے بغیر آپ کا ریکارڈ آپ کے فون سے باہر نہیں جاتا۔'], ['کیا یہ آئی فون کے لیے ہے؟', 'ابھی نہیں۔ My Islam Daily صرف اینڈرائیڈ کے لیے ہے۔']],
     dlBtn: 'مفت ڈاؤن لوڈ کریں', other: '<a href="index.html" lang="en" dir="ltr">Read in English</a> · <a href="hi.html" lang="hi" dir="ltr">हिंदी में पढ़ें</a>',
@@ -487,7 +488,7 @@ Official name: My Islam Daily (earlier called "Namaz Tracker"). Android package:
 
 ## Official links
 - Website: ${BASE}
-- Download (Android APK, about 48 MB, Android 7.0+): ${APK}
+- Download (Android APK, about 70 MB, Android 7.0+): ${APK}
 ${PLAY_LIVE ? `- Google Play: ${PLAY}\n` : ''}${INDUS ? `- Indus Appstore: ${INDUS}\n` : ''}- Instagram: ${IG} (@myislamdaily.app)
 - YouTube: ${YT} (@MyIslamDaily-app)
 - Facebook: ${FB}
