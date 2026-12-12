@@ -17,7 +17,7 @@ const PLAY_LIVE = false;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.namaztracker.app';
 // Paste the public Indus Appstore listing URL here once it is approved, then run this script again.
 const INDUS = '';
-const VERSION = '1.3.1';
+const VERSION = '1.3.2';
 const TODAY = new Date().toISOString().slice(0, 10);
 const SAME_AS = [IG, YT, FB, XURL, PIN, THREADS, PH, IH, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
 
@@ -223,8 +223,8 @@ const PAGES = [
 ];
 
 // ---------- feature and download pages (added 2026-12-06) ----------
-const APK_SIZE = '73,869,386 bytes (about 70 MB)';
-const APK_SHA = 'c7f60b48fe6b0d531a2e2ee8b50bb3927407142402dab8bff699f9db8e352d0d';
+const APK_SIZE = '73,885,834 bytes (about 70 MB)';
+const APK_SHA = '6a7e7efa7350c010cb2dd5dd1e44ed82992619f7faa95425873bbbcfc7f96c0b';
 PAGES.push(
   {
     file: 'download.html', crumb: 'Download APK',
@@ -241,10 +241,10 @@ PAGES.push(
 <h2>Why does Android show a warning?</h2>
 <p>My Islam Daily is installed from this website, not from the Play Store, so Android shows its normal "unknown app" message for any app from outside the Play Store. You can scan the app with Google Play Protect: open the <b>Play Store</b> app, tap your profile picture, then <b>Play Protect → Scan</b>.</p>
 <h2>Check the file</h2>
-<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li><li>Scanned on VirusTotal: <a href="https://www.virustotal.com/gui/file/3eaf04868d469d6e74ea4e2e01eff91c24b1327c392930fdfc646aa6a2c5d8e8" target="_blank" rel="noopener">0 detections for version 1.3.0</a> (10 Dec 2026)</li></ul>
+<ul><li>Version: ${VERSION}</li><li>Size: ${APK_SIZE}</li><li>SHA-256: <code>${APK_SHA}</code></li><li>Package name: com.namaztracker.app</li><li>Scanned on VirusTotal: <a href="https://www.virustotal.com/gui/file/6a7e7efa7350c010cb2dd5dd1e44ed82992619f7faa95425873bbbcfc7f96c0b" target="_blank" rel="noopener">0 detections for version 1.3.0</a> (12 Dec 2026)</li></ul>
 <p>Only download My Islam Daily from this website or from <a href="https://github.com/adminfableora/my-islam-daily/releases">our official GitHub releases</a>. Copies on other sites may be old or changed.</p>
 <h2>What you get</h2>${li(FREE_LIST)}
-<h2>What's new in ${VERSION}</h2><ul><li><b>Accountability partners:</b> see your partner's five prayers for today, this week's prayed, missed and qaza, and extras. A switch lets you choose what you share.</li><li><b>Your record:</b> a new card in History with prayed, jama'at, late, missed and qaza counts.</li><li><b>Quran (free):</b> full Quran with English, Hindi and Urdu translation, 12 reciters, bookmarks, khatam goal and hifz helper. Quran is now a tab in the bottom bar.</li><li><b>Ramadan:</b> sehri and iftar alarms, fasting tracker, missed-fast counter and duas with hadith sources.</li><li>Jumu'ah reminder, Islamic date reminders, Fajr-on-time badges.</li><li>Share your streak or a dua as a picture, zakat calculator and masjid finder.</li></ul>
+<h2>What's new in ${VERSION}</h2><ul><li><b>Partners:</b> see your own card exactly as your partners see it, and change the name they see with the pencil button.</li><li><b>Accountability partners:</b> see your partner's five prayers for today, this week's prayed, missed and qaza, and extras. A switch lets you choose what you share.</li><li><b>Your record:</b> a new card in History with prayed, jama'at, late, missed and qaza counts.</li><li><b>Quran (free):</b> full Quran with English, Hindi and Urdu translation, 12 reciters, bookmarks, khatam goal and hifz helper. Quran is now a tab in the bottom bar.</li><li><b>Ramadan:</b> sehri and iftar alarms, fasting tracker, missed-fast counter and duas with hadith sources.</li><li>Jumu'ah reminder, Islamic date reminders, Fajr-on-time badges.</li><li>Share your streak or a dua as a picture, zakat calculator and masjid finder.</li></ul>
 <h2>Updating</h2><p>To update, download the new APK from this page and install it over the old one. Your prayer record stays on your phone.</p>`,
   },
   {
