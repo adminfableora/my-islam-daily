@@ -35,7 +35,7 @@ Any other app, website or account with a similar name (for example "Islam Daily"
 - Qaza list: missed prayers are added with their date
 - 30-day history, streaks and two home-screen widgets
 - Full Quran with Urdu, Hindi and English translation and 12 reciters
-- Masjid finder and zakat calculator
+- Zakat calculator
 - English, Hindi and Urdu; no ads; no account needed
 
 ## Pro features

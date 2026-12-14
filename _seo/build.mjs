@@ -144,7 +144,7 @@ const cta = `<div class="page-actions">
 const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['ramadan-app.html', 'Ramadan 2027 app: Sehri and Iftar times'], ['tasbeeh-counter-app.html', 'Digital tasbeeh counter'], ['qibla-direction-app.html', 'Qibla direction and nearby masjids'], ['download.html', 'Download the APK'], ['quran-app-urdu-hindi-translation.html', 'Quran with Urdu, Hindi and English translation'], ['qaza-namaz-calculator.html', 'Qaza namaz calculator'], ['fajr-alarm-app.html', 'Strong Fajr alarm app'], ['faq.html', 'Questions and answers']];
 const related = self => '<h2>Read more</h2><ul>' + RELATED.filter(([f]) => f !== self).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('') + '</ul>';
 
-const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'Full Quran with Urdu, Hindi and English translation and 12 reciters', 'Masjid finder and zakat calculator', 'English, Hindi and Urdu; no ads; no account needed'];
+const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'Full Quran with Urdu, Hindi and English translation and 12 reciters', 'Zakat calculator', 'English, Hindi and Urdu; no ads; no account needed'];
 const PRO_LIST = ['Qaza planner with a daily goal', 'Digital tasbeeh counter', 'Azkar and daily duas', 'Qibla compass and nearby masjids', 'Ramadan mode with Sehri and Iftar times', 'Family mode and accountability partner', 'Strong Fajr alarm and auto-silent during namaz', 'Cloud backup, full history and a monthly PDF report'];
 
 const PAGES = [
@@ -266,7 +266,7 @@ PAGES.push(
 <h2>Moon sighting and the Hijri date</h2>
 <p>The Islamic calendar in the app follows local moon sighting. In India and Pakistan the month often starts a day after Saudi Arabia; if your date is off by a day, adjust it in <b>Settings → Hijri date correction</b>.</p>
 <h2>Free and Pro</h2>
-<p>Prayer times, reminders and prayer tracking are free. Ramadan mode, including the Sehri and Iftar alarms, is part of Pro: try it free for 7 days, then pay once (₹99 for 30 days, which covers the whole month, or ₹699 for 365 days). Nothing renews automatically.</p>`,
+<p>Prayer times, reminders and prayer tracking are free. Ramadan mode, including the Sehri and Iftar alarms, fasting tracker, missed-fast counter and Ramadan duas, is part of Pro: try it free for 7 days, then pay once (₹99 for 30 days, which covers the whole month, or ₹699 for 365 days). Nothing renews automatically.</p>`,
   },
   {
     file: 'tasbeeh-counter-app.html', crumb: 'Tasbeeh counter',
@@ -314,7 +314,7 @@ PAGES.push(
     h1: 'A strong Fajr alarm for heavy sleepers',
     lead: 'An alarm that keeps ringing until you are really awake, timed to Fajr for your city. <span lang="hi">फ़ज्र अलार्म</span> · <span lang="ur" dir="rtl">فجر الارم</span>',
     body: `<h2>How the strong Fajr alarm works</h2>
-<p>A normal reminder is easy to swipe away half-asleep. The <b>strong Fajr alarm</b> in My Islam Daily keeps ringing until you are really awake, and it follows the Fajr time for your location, so it moves with the seasons by itself.</p>
+<p>A normal reminder is easy to swipe away half-asleep. The <b>strong Fajr alarm</b> in My Islam Daily rings on your phone's alarm sound and keeps ringing until you tap it or press <b>Prayed</b>, and it follows the Fajr time for your location, so it moves with the seasons by itself.</p>
 <h2>Set it up</h2>
 <ol><li>Open <b>Settings → Reminders, ringtones &amp; sounds</b>.</li>
 <li>Turn on <b>Strong Fajr alarm</b>.</li>
