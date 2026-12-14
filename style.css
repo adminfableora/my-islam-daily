@@ -378,3 +378,12 @@ section.tight { padding-top: 0; }
 
 /* long values such as checksums wrap on small screens */
 code { overflow-wrap: anywhere; word-break: break-all; }
+
+/* qaza calculator */
+.qc-form { display: grid; gap: 12px; margin: 8px 0 16px; }
+.qc-row { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 12px; }
+.qc-row input[type=number] { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.qc-check { grid-template-columns: auto 1fr; justify-content: start; }
+.qc-out { padding: 16px; border-radius: 14px; background: var(--brand-soft); color: var(--ink); }
+.qc-out p { color: var(--ink); margin: 0; }
+.qc-out p + p { margin-top: 8px; }

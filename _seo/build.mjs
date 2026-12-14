@@ -21,7 +21,7 @@ const VERSION = '1.3.2';
 const TODAY = new Date().toISOString().slice(0, 10);
 const SAME_AS = [IG, YT, FB, XURL, PIN, THREADS, PH, IH, 'https://github.com/adminfableora/my-islam-daily', ...(PLAY_LIVE ? [PLAY] : []), ...(INDUS ? [INDUS] : [])];
 
-const DESC_LONG = 'My Islam Daily is a free Android namaz (prayer) tracker for Muslims in India and Pakistan. It shows prayer times for your city, sends prayer reminders with your own adhan, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers to make up. It works in English, Hindi and Urdu with no ads and no account needed. An optional Pro plan adds a qaza planner, tasbeeh counter, azkar and duas, Qibla compass, Ramadan mode with Sehri and Iftar times, family mode and more.';
+const DESC_LONG = 'My Islam Daily is a free Android namaz (prayer) tracker for Muslims in India and Pakistan. It shows prayer times for your city, sends prayer reminders with your own adhan, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers to make up. It also includes the full Quran with Urdu, Hindi and English translation, free. It works in English, Hindi and Urdu with no ads and no account needed. An optional Pro plan adds a qaza planner, tasbeeh counter, azkar and duas, Qibla compass, Ramadan mode with Sehri and Iftar times, family mode and more.';
 
 const read = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const write = (f, s) => fs.writeFileSync(f, s);
@@ -38,7 +38,7 @@ const FOOTER = `<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="34" height="34">My Islam Daily</a>
 <p>My Islam Daily is a product of Fableora.<br>Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
 <nav class="footer-links" aria-label="Footer">
-<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="download.html">Download</a>
+<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a><a href="quran-app-urdu-hindi-translation.html">Quran</a><a href="qaza-namaz-calculator.html">Qaza calculator</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="download.html">Download</a>
 <a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
 <a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
 <a href="${IG}" target="_blank" rel="noopener me">Instagram</a>
@@ -141,10 +141,10 @@ const cta = `<div class="page-actions">
 <a class="btn btn-ghost" href="guide.html">Read the guide</a>
 <a class="btn btn-ghost" href="faq.html">FAQ</a>
 </div>`;
-const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['ramadan-app.html', 'Ramadan 2027 app: Sehri and Iftar times'], ['tasbeeh-counter-app.html', 'Digital tasbeeh counter'], ['qibla-direction-app.html', 'Qibla direction and nearby masjids'], ['download.html', 'Download the APK'], ['faq.html', 'Questions and answers']];
+const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['ramadan-app.html', 'Ramadan 2027 app: Sehri and Iftar times'], ['tasbeeh-counter-app.html', 'Digital tasbeeh counter'], ['qibla-direction-app.html', 'Qibla direction and nearby masjids'], ['download.html', 'Download the APK'], ['quran-app-urdu-hindi-translation.html', 'Quran with Urdu, Hindi and English translation'], ['qaza-namaz-calculator.html', 'Qaza namaz calculator'], ['faq.html', 'Questions and answers']];
 const related = self => '<h2>Read more</h2><ul>' + RELATED.filter(([f]) => f !== self).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('') + '</ul>';
 
-const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'English, Hindi and Urdu; no ads; no account needed'];
+const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'Full Quran with Urdu, Hindi and English translation and 12 reciters', 'English, Hindi and Urdu; no ads; no account needed'];
 const PRO_LIST = ['Qaza planner with a daily goal', 'Digital tasbeeh counter', 'Azkar and daily duas', 'Qibla compass and nearby masjids', 'Ramadan mode with Sehri and Iftar times', 'Family mode and accountability partner', 'Strong Fajr alarm and auto-silent during namaz', 'Cloud backup, full history and a monthly PDF report'];
 
 const PAGES = [
@@ -301,6 +301,50 @@ PAGES.push(
   },
 );
 
+// ---------- pages added 2026-12-14 ----------
+PAGES.push(
+  {
+    file: 'qaza-namaz-calculator.html', crumb: 'Qaza namaz calculator',
+    title: 'Qaza Namaz Calculator: How Many Missed Prayers Do I Have? · My Islam Daily',
+    desc: 'Free qaza namaz calculator: enter the years, months and days you missed and see how many qaza prayers that is, and when you could finish at your own daily pace.',
+    h1: 'Qaza namaz calculator',
+    lead: 'Work out how many missed prayers you have, and how long making them up could take. <span lang="hi">क़ज़ा नमाज़ कैलकुलेटर</span> · <span lang="ur" dir="rtl">قضا نماز کیلکولیٹر</span>',
+    body: `<form id="qc-form" class="qc-form">
+<div class="qc-row"><label for="qc-years">Years</label><input id="qc-years" type="number" min="0" inputmode="numeric" value="0"></div>
+<div class="qc-row"><label for="qc-months">Months</label><input id="qc-months" type="number" min="0" inputmode="numeric" value="0"></div>
+<div class="qc-row"><label for="qc-days">Days</label><input id="qc-days" type="number" min="0" inputmode="numeric" value="0"></div>
+<div class="qc-row"><label for="qc-pace">Qaza prayers you can pray each day</label><input id="qc-pace" type="number" min="1" inputmode="numeric" value="5"></div>
+<div class="qc-row qc-check"><input id="qc-witr" type="checkbox"><label for="qc-witr">Also count Witr</label></div>
+<button class="btn btn-primary" type="submit">Calculate</button>
+</form>
+<div id="qc-out" class="qc-out" aria-live="polite"><p>Enter how long you missed prayers for.</p></div>
+<script src="qaza-calc.js" defer></script>
+<h2>How the calculator counts</h2>
+<p>It counts one Fajr, Dhuhr, Asr, Maghrib and Isha for each day (and Witr if you tick it). A year is counted as 365 days and a month as 30 days, so the result is an estimate. Whether Witr is included, and any other question about how qaza should be prayed, depends on the scholarly guidance you follow; please ask a scholar you trust.</p>
+<h2>Keep count in the app</h2>
+<p>Counting is the easy part; keeping count for months is harder. In My Islam Daily, open the <b>Qaza</b> tab and tap <b>Add older qaza</b>: enter years and months and the app fills a separate count for each prayer. Tick one off each time you pray it. The qaza list is free; the Pro qaza planner adds a daily goal and shows your finish date.</p>
+<p><a href="qaza-tracker-app.html">Read how the qaza tracker works</a>.</p>`,
+  },
+  {
+    file: 'quran-app-urdu-hindi-translation.html', crumb: 'Quran app with Urdu translation',
+    title: 'Free Quran App with Urdu, Hindi & English Translation · My Islam Daily',
+    desc: 'Read the full Quran free in My Islam Daily with Urdu, Hindi and English translation, 12 reciters, bookmarks, a khatam goal and a hifz helper. Android, no ads.',
+    h1: 'Read the Quran with Urdu, Hindi or English translation',
+    lead: 'The full Quran is free inside My Islam Daily, with no ads. <span lang="hi">क़ुरआन हिंदी अनुवाद</span> · <span lang="ur" dir="rtl">قرآن اردو ترجمہ</span>',
+    body: `<h2>What you get</h2>
+<ul><li>The full Quran, with translation in <b>Urdu</b>, <b>Hindi</b> or <b>English</b>.</li>
+<li><b>12 reciters</b> to listen to.</li>
+<li><b>Bookmarks</b> so you can carry on where you stopped.</li>
+<li>A <b>khatam goal</b> to plan finishing the Quran.</li>
+<li>A <b>hifz helper</b> for memorising.</li>
+<li>The Quran is its own tab in the bottom bar, next to your prayers.</li></ul>
+<p>The Quran reader is free. There are no ads and you don't need an account.</p>
+<h2>Prayers and Quran in one app</h2>
+<p>My Islam Daily started as a namaz tracker: prayer times for your city, adhan reminders, a one-tap record of each prayer and a qaza list for missed prayers. With the Quran tab, your daily salah and your Quran reading sit in the same place, in English, Hindi or Urdu.</p>
+<h2>Free features</h2>${li(FREE_LIST)}`,
+  },
+);
+
 const FAQ = [
   ['What is My Islam Daily?', 'My Islam Daily is a free Android app for Muslims that shows prayer times for your city, sends prayer reminders, records each of the five daily prayers as prayed or missed, and keeps a qaza list of missed prayers. It works in English, Hindi and Urdu, with no ads.'],
   ['Is My Islam Daily free?', 'Yes. Prayer times, reminders, prayer tracking, the qaza list, 30 days of history and two widgets are free, with no ads. Pro is optional: try it free for 7 days, then pay once ₹99 for 30 days or ₹699 for 365 days. Nothing renews automatically.'],
@@ -308,6 +352,8 @@ const FAQ = [
   ['Is there an iPhone version?', 'Not yet. My Islam Daily is available for Android only.'],
   ['Is My Islam Daily on the Google Play Store?', 'Not yet. Download it free from the official website or from the official GitHub releases page. The download page shows the file checksum and explains why Android asks before installing an app from outside the Play Store.'],
   ['Where can I follow My Islam Daily?', 'The official accounts are Instagram @myislamdaily.app, YouTube @MyIslamDaily-app, Facebook (the My Islam Daily page), X @myislamdaily, Pinterest (pinterest.com/myislamdaily) and Threads @myislamdaily.app.'],
+  ['Does My Islam Daily have the Quran?', 'Yes. The full Quran is free in the app, with Urdu, Hindi or English translation, 12 reciters, bookmarks, a khatam goal and a hifz helper. It is a tab in the bottom bar.'],
+  ['How do I count my qaza (missed) prayers?', 'Use the free qaza namaz calculator on this website to estimate the number, then add them in the app: Qaza tab, Add older qaza, enter years and months. Tick each one off as you pray it. For questions about how qaza should be prayed, ask a scholar you trust.'],
   ['Which languages does the app support?', 'English, Hindi (हिन्दी) and Urdu (اردو). You can switch at any time in Settings.'],
   ['How are the prayer times calculated?', 'On your phone, from your location, using the calculation method commonly followed in your region. If your masjid\'s times differ a little, you can move any prayer a few minutes earlier or later in Settings.'],
   ['How does the qaza tracker work?', 'When you mark a prayer as missed, it is added to your qaza list with its date. You can also add older missed prayers in bulk by years and months. Tick each one when you make it up. Pro adds a qaza planner with a daily goal.'],
@@ -465,7 +511,7 @@ for (const [file, o] of Object.entries(EXISTING)) {
 }
 
 // ---------- sitemap, robots, llms.txt ----------
-const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
+const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['qaza-namaz-calculator.html', '0.9'], ['quran-app-urdu-hindi-translation.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `<url><loc>${BASE + u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
@@ -524,6 +570,8 @@ ${PRO_LIST.map(s => '- ' + s).join('\n')}
 - [Prayer times app for India and Pakistan](${BASE}prayer-times-app-india-pakistan.html)
 - [Islamic app: tasbeeh, azkar, Qibla, Ramadan](${BASE}islamic-app.html)
 - [Download the APK (latest version, checksum, install steps)](${BASE}download.html)
+- [Quran with Urdu, Hindi and English translation (free)](${BASE}quran-app-urdu-hindi-translation.html)
+- [Qaza namaz calculator](${BASE}qaza-namaz-calculator.html)
 - [Ramadan 2027 app: Sehri and Iftar times](${BASE}ramadan-app.html)
 - [Digital tasbeeh counter](${BASE}tasbeeh-counter-app.html)
 - [Qibla direction and nearby masjids](${BASE}qibla-direction-app.html)
