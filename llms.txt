@@ -35,6 +35,7 @@ Any other app, website or account with a similar name (for example "Islam Daily"
 - Qaza list: missed prayers are added with their date
 - 30-day history, streaks and two home-screen widgets
 - Full Quran with Urdu, Hindi and English translation and 12 reciters
+- Masjid finder and zakat calculator
 - English, Hindi and Urdu; no ads; no account needed
 
 ## Pro features
@@ -57,6 +58,7 @@ Any other app, website or account with a similar name (for example "Islam Daily"
 - [Download the APK (latest version, checksum, install steps)](https://adminfableora.github.io/my-islam-daily/download.html)
 - [Quran with Urdu, Hindi and English translation (free)](https://adminfableora.github.io/my-islam-daily/quran-app-urdu-hindi-translation.html)
 - [Qaza namaz calculator](https://adminfableora.github.io/my-islam-daily/qaza-namaz-calculator.html)
+- [Strong Fajr alarm app](https://adminfableora.github.io/my-islam-daily/fajr-alarm-app.html)
 - [Ramadan 2027 app: Sehri and Iftar times](https://adminfableora.github.io/my-islam-daily/ramadan-app.html)
 - [Digital tasbeeh counter](https://adminfableora.github.io/my-islam-daily/tasbeeh-counter-app.html)
 - [Qibla direction and nearby masjids](https://adminfableora.github.io/my-islam-daily/qibla-direction-app.html)

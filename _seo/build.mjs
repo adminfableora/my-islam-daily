@@ -38,7 +38,7 @@ const FOOTER = `<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="34" height="34">My Islam Daily</a>
 <p>My Islam Daily is a product of Fableora.<br>Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
 <nav class="footer-links" aria-label="Footer">
-<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a><a href="quran-app-urdu-hindi-translation.html">Quran</a><a href="qaza-namaz-calculator.html">Qaza calculator</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="download.html">Download</a>
+<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a><a href="quran-app-urdu-hindi-translation.html">Quran</a><a href="qaza-namaz-calculator.html">Qaza calculator</a><a href="fajr-alarm-app.html">Fajr alarm</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="download.html">Download</a>
 <a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
 <a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
 <a href="${IG}" target="_blank" rel="noopener me">Instagram</a>
@@ -141,17 +141,17 @@ const cta = `<div class="page-actions">
 <a class="btn btn-ghost" href="guide.html">Read the guide</a>
 <a class="btn btn-ghost" href="faq.html">FAQ</a>
 </div>`;
-const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['ramadan-app.html', 'Ramadan 2027 app: Sehri and Iftar times'], ['tasbeeh-counter-app.html', 'Digital tasbeeh counter'], ['qibla-direction-app.html', 'Qibla direction and nearby masjids'], ['download.html', 'Download the APK'], ['quran-app-urdu-hindi-translation.html', 'Quran with Urdu, Hindi and English translation'], ['qaza-namaz-calculator.html', 'Qaza namaz calculator'], ['faq.html', 'Questions and answers']];
+const RELATED = [['namaz-tracker-app.html', 'Namaz tracker app'], ['qaza-tracker-app.html', 'Qaza tracker app'], ['prayer-times-app-india-pakistan.html', 'Prayer times app for India and Pakistan'], ['islamic-app.html', 'Islamic app with tasbeeh, azkar and Qibla'], ['ramadan-app.html', 'Ramadan 2027 app: Sehri and Iftar times'], ['tasbeeh-counter-app.html', 'Digital tasbeeh counter'], ['qibla-direction-app.html', 'Qibla direction and nearby masjids'], ['download.html', 'Download the APK'], ['quran-app-urdu-hindi-translation.html', 'Quran with Urdu, Hindi and English translation'], ['qaza-namaz-calculator.html', 'Qaza namaz calculator'], ['fajr-alarm-app.html', 'Strong Fajr alarm app'], ['faq.html', 'Questions and answers']];
 const related = self => '<h2>Read more</h2><ul>' + RELATED.filter(([f]) => f !== self).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('') + '</ul>';
 
-const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'Full Quran with Urdu, Hindi and English translation and 12 reciters', 'English, Hindi and Urdu; no ads; no account needed'];
+const FREE_LIST = ['Prayer times for your city, worked out on your phone', 'A reminder at each prayer time, with your own adhan or ringtone', 'One tap to mark each prayer prayed or missed', 'Qaza list: missed prayers are added with their date', '30-day history, streaks and two home-screen widgets', 'Full Quran with Urdu, Hindi and English translation and 12 reciters', 'Masjid finder and zakat calculator', 'English, Hindi and Urdu; no ads; no account needed'];
 const PRO_LIST = ['Qaza planner with a daily goal', 'Digital tasbeeh counter', 'Azkar and daily duas', 'Qibla compass and nearby masjids', 'Ramadan mode with Sehri and Iftar times', 'Family mode and accountability partner', 'Strong Fajr alarm and auto-silent during namaz', 'Cloud backup, full history and a monthly PDF report'];
 
 const PAGES = [
   {
     file: 'namaz-tracker-app.html', crumb: 'Namaz tracker app',
-    title: 'Namaz Tracker App for Android (Free) · My Islam Daily',
-    desc: 'My Islam Daily is a free namaz tracker app for Android. Mark Fajr, Dhuhr, Asr, Maghrib and Isha as prayed or missed, get prayer reminders and keep a qaza list. English, Hindi, Urdu.',
+    title: 'Free Namaz Tracker App for Android, No Ads · My Islam Daily',
+    desc: 'My Islam Daily is a free namaz tracker app for Android with no ads. Mark Fajr, Dhuhr, Asr, Maghrib and Isha as prayed or missed, get prayer reminders and keep a qaza list. English, Hindi, Urdu.',
     h1: 'A free namaz tracker app for Android',
     lead: 'Know where you stand with each of the five daily prayers. <span lang="hi">नमाज़ ट्रैकर</span> · <span lang="ur" dir="rtl">نماز ٹریکر</span>',
     body: `<h2>What is My Islam Daily?</h2>
@@ -249,20 +249,24 @@ PAGES.push(
   },
   {
     file: 'ramadan-app.html', crumb: 'Ramadan app',
-    title: 'Ramadan 2027 App: Sehri and Iftar Times, Fasting and Taraweeh Tracker · My Islam Daily',
-    desc: 'Get ready for Ramadan 2027 with My Islam Daily: Sehri and Iftar countdown for your city, fasting and Taraweeh tracking, and prayer reminders. Android, in English, Hindi and Urdu.',
+    title: 'Ramadan 2027 App: Sehri & Iftar Alarm, Fasting Tracker · My Islam Daily',
+    desc: 'Get ready for Ramadan 2027 with My Islam Daily: Sehri and Iftar alarms and countdown for your city, a fasting tracker, missed-fast counter and Ramadan duas. Android, in English, Hindi and Urdu.',
     h1: 'A Ramadan app for Sehri, Iftar and every prayer',
     lead: 'Ramadan 1448 is expected to begin around 8–9 February 2027, depending on the moon sighting where you live.',
     body: `<h2>Ramadan mode</h2>
 <p>When Ramadan begins, My Islam Daily switches on <b>Ramadan mode</b> by itself. The Today tab then shows when <b>Sehri ends</b> and when it is <b>Iftar</b> for your city, with a countdown, alongside the five daily prayers. You can also switch it on yourself from Tools.</p>
+<h2>Sehri and Iftar alarms</h2>
+<p>Set an alarm a chosen number of minutes before Sehri ends, and an Iftar alert at sunset for your city, so you don't oversleep Sehri or miss the moment to open your fast.</p>
 <h2>Track your fasts and Taraweeh</h2>
-<p>Tick each day's fast, mark Taraweeh, and count the Quran pages you read, all on the Today tab. Your history shows how the month is going.</p>
+<p>Tick each day's fast, mark Taraweeh, and count the Quran pages you read, all on the Today tab. A <b>missed-fast counter</b> keeps count of fasts to make up later, and the Ramadan screen has duas with their hadith sources.</p>
+<h2>Quran in the same app</h2>
+<p>The full Quran with Urdu, Hindi or English translation and 12 reciters is free in the app. <a href="quran-app-urdu-hindi-translation.html">See the Quran reader</a>.</p>
 <h2>Prayer times and reminders</h2>
 <p>Prayer times are worked out on your phone for your location, with the method commonly followed in your region, and you can adjust any time to match your masjid. Reminders arrive at each prayer time with your own adhan or ringtone.</p>
 <h2>Moon sighting and the Hijri date</h2>
 <p>The Islamic calendar in the app follows local moon sighting. In India and Pakistan the month often starts a day after Saudi Arabia; if your date is off by a day, adjust it in <b>Settings → Hijri date correction</b>.</p>
 <h2>Free and Pro</h2>
-<p>Prayer times, reminders and prayer tracking are free. Ramadan mode is part of Pro: try it free for 7 days, then pay once (₹99 for 30 days, which covers the whole month, or ₹699 for 365 days). Nothing renews automatically.</p>`,
+<p>Prayer times, reminders and prayer tracking are free. Ramadan mode, including the Sehri and Iftar alarms, is part of Pro: try it free for 7 days, then pay once (₹99 for 30 days, which covers the whole month, or ₹699 for 365 days). Nothing renews automatically.</p>`,
   },
   {
     file: 'tasbeeh-counter-app.html', crumb: 'Tasbeeh counter',
@@ -303,6 +307,25 @@ PAGES.push(
 
 // ---------- pages added 2026-12-14 ----------
 PAGES.push(
+  {
+    file: 'fajr-alarm-app.html', crumb: 'Fajr alarm app',
+    title: 'Strong Fajr Alarm App That Keeps Ringing Until You Wake · My Islam Daily',
+    desc: 'Struggle to wake up for Fajr? My Islam Daily has a strong Fajr alarm that keeps ringing until you are really awake, plus adhan reminders for every prayer. Android, English, Hindi, Urdu.',
+    h1: 'A strong Fajr alarm for heavy sleepers',
+    lead: 'An alarm that keeps ringing until you are really awake, timed to Fajr for your city. <span lang="hi">फ़ज्र अलार्म</span> · <span lang="ur" dir="rtl">فجر الارم</span>',
+    body: `<h2>How the strong Fajr alarm works</h2>
+<p>A normal reminder is easy to swipe away half-asleep. The <b>strong Fajr alarm</b> in My Islam Daily keeps ringing until you are really awake, and it follows the Fajr time for your location, so it moves with the seasons by itself.</p>
+<h2>Set it up</h2>
+<ol><li>Open <b>Settings → Reminders, ringtones &amp; sounds</b>.</li>
+<li>Turn on <b>Strong Fajr alarm</b>.</li>
+<li>Allow <b>exact alarms</b> when Android asks, so it rings on time.</li>
+<li>Optional: allow the app to ignore battery optimisation so the alarm is never delayed.</li></ol>
+<h2>Every other prayer too</h2>
+<p>For Dhuhr, Asr, Maghrib and Isha you get an alert at prayer time with your own adhan or ringtone, an optional reminder before it, and a gentle "Did you pray?" check. These reminders are free.</p>
+<h2>Free and Pro</h2>
+<p>The strong Fajr alarm is part of Pro, which you can try free for 7 days; after that you pay once (₹99 for 30 days or ₹699 for 365 days) and nothing renews by itself. Prayer times, reminders, prayer tracking, the qaza list and the Quran are free.</p>
+<h2>Free features</h2>${li(FREE_LIST)}`,
+  },
   {
     file: 'qaza-namaz-calculator.html', crumb: 'Qaza namaz calculator',
     title: 'Qaza Namaz Calculator: How Many Missed Prayers Do I Have? · My Islam Daily',
@@ -511,7 +534,7 @@ for (const [file, o] of Object.entries(EXISTING)) {
 }
 
 // ---------- sitemap, robots, llms.txt ----------
-const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['qaza-namaz-calculator.html', '0.9'], ['quran-app-urdu-hindi-translation.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
+const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['qaza-namaz-calculator.html', '0.9'], ['fajr-alarm-app.html', '0.8'], ['quran-app-urdu-hindi-translation.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `<url><loc>${BASE + u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
@@ -572,6 +595,7 @@ ${PRO_LIST.map(s => '- ' + s).join('\n')}
 - [Download the APK (latest version, checksum, install steps)](${BASE}download.html)
 - [Quran with Urdu, Hindi and English translation (free)](${BASE}quran-app-urdu-hindi-translation.html)
 - [Qaza namaz calculator](${BASE}qaza-namaz-calculator.html)
+- [Strong Fajr alarm app](${BASE}fajr-alarm-app.html)
 - [Ramadan 2027 app: Sehri and Iftar times](${BASE}ramadan-app.html)
 - [Digital tasbeeh counter](${BASE}tasbeeh-counter-app.html)
 - [Qibla direction and nearby masjids](${BASE}qibla-direction-app.html)
