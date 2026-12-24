@@ -1,0 +1,3 @@
+Masjid locations for the My Islam Daily app.
+Data (c) OpenStreetMap contributors, available under the Open Database License (ODbL): https://www.openstreetmap.org/copyright
+Built from Geofabrik extracts of India and Pakistan, December 2026.
