@@ -29,25 +29,35 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 const tpl = read('privacy.html');
-const HEADER = tpl.slice(tpl.indexOf('<header'), tpl.indexOf('</header>') + 9)
-  .replace('href="index.html#faq">Help', 'href="faq.html">FAQ');
+const HEADER = `<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="36" height="36">My Islam Daily</a>
+<nav class="nav" aria-label="Main">
+<a class="link" href="index.html#features">Features</a>
+<a class="link" href="guide.html">Guide</a>
+<a class="link" href="index.html#pricing">Pricing</a>
+<a class="link" href="faq.html">FAQ</a>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+</nav>
+<a class="btn btn-small header-cta" href="${APK}">Download</a>
+</div></header>`;
+// Sky behind each inner page title (see style.css). Pages not listed use the night sky.
+const SKY = { 'ramadan-app.html': 'maghrib', 'fajr-alarm-app.html': 'fajr', 'prayer-times-app-india-pakistan.html': 'dhuhr', 'guide.html': 'dhuhr', 'qaza-tracker-app.html': 'asr', 'qaza-namaz-calculator.html': 'asr', 'tasbeeh-counter-app.html': 'fajr', 'qibla-direction-app.html': 'dhuhr', 'hi.html': 'maghrib', 'ur.html': 'fajr' };
+const bodyTag = file => SKY[file] ? `<body data-sky="${SKY[file]}">` : '<body>';
+const fixCsp = html => html.includes("font-src") ? html : html.replace("style-src 'self';", "style-src 'self'; font-src 'self';");
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
 
 const FOOTER = `<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="34" height="34">My Islam Daily</a>
-<p>My Islam Daily is a product of Fableora.<br>Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
-<nav class="footer-links" aria-label="Footer">
-<a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="islamic-app.html">Islamic app</a><a href="quran-app-urdu-hindi-translation.html">Quran</a><a href="qaza-namaz-calculator.html">Qaza calculator</a><a href="fajr-alarm-app.html">Fajr alarm</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="download.html">Download</a>
-<a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
-<a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
-<a href="${IG}" target="_blank" rel="noopener me">Instagram</a>
-<a href="${YT}" target="_blank" rel="noopener me">YouTube</a>
-<a href="${FB}" target="_blank" rel="noopener me">Facebook</a>
-<a href="${XURL}" target="_blank" rel="noopener me">X</a>
-<a href="${PIN}" target="_blank" rel="noopener me">Pinterest</a>
-<a href="${THREADS}" target="_blank" rel="noopener me">Threads</a>
-</nav></div></footer>`;
+<div class="foot-top">
+<div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="36" height="36">My Islam Daily</a>
+<p>A free namaz tracker for Android, made by Fableora. Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
+<nav class="foot-col" aria-label="The app"><h2>The app</h2><a href="download.html">Download</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a></nav>
+<nav class="foot-col" aria-label="Prayer"><h2>Prayer</h2><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="qaza-namaz-calculator.html">Qaza calculator</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="fajr-alarm-app.html">Fajr alarm</a></nav>
+<nav class="foot-col" aria-label="More"><h2>More</h2><a href="quran-app-urdu-hindi-translation.html">Quran</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="islamic-app.html">Islamic app</a></nav>
+<nav class="foot-col" aria-label="Follow us"><h2>Follow us</h2><a href="${IG}" target="_blank" rel="noopener me">Instagram</a><a href="${YT}" target="_blank" rel="noopener me">YouTube</a><a href="${FB}" target="_blank" rel="noopener me">Facebook</a><a href="${XURL}" target="_blank" rel="noopener me">X</a><a href="${PIN}" target="_blank" rel="noopener me">Pinterest</a><a href="${THREADS}" target="_blank" rel="noopener me">Threads</a></nav>
+</div>
+<div class="foot-end"><span>My Islam Daily is a product of Fableora.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></span></div>
+</div></footer>`;
 
 const ORG = {
   '@type': 'Organization', '@id': BASE + '#org', name: 'My Islam Daily', url: BASE,
@@ -59,7 +69,7 @@ const APP = {
   '@type': 'MobileApplication', '@id': BASE + '#app', name: 'My Islam Daily',
   alternateName: ['My Islam Daily: Namaz Tracker', 'MyIslamDaily'],
   description: DESC_LONG, url: BASE, image: BASE + 'img/og.png',
-  screenshot: ['today', 'tools', 'tasbeeh'].map(n => BASE + `img/${n}.webp`),
+  screenshot: ['today-asr', 'qaza', 'history', 'quran-reader', 'ramadan'].map(n => BASE + `img/app/${n}.webp`),
   applicationCategory: 'LifestyleApplication', applicationSubCategory: 'Islamic prayer tracker',
   operatingSystem: 'Android 7.0 or later', softwareVersion: VERSION, fileSize: '70 MB',
   inLanguage: ['en', 'hi', 'ur'], countriesSupported: ['IN', 'PK'],
@@ -130,8 +140,7 @@ function patchHead(html, opts, jsonld) {
   return html.replace(/(<meta name="theme-color"[^>]*dark[^>]*>\n)/, `$1${block}\n`);
 }
 function patchFooter(html) {
-  return html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, FOOTER)
-    .replace('href="index.html#faq">Help', 'href="faq.html">FAQ');
+  return html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, FOOTER);
 }
 
 // ---------- content pages ----------
@@ -213,7 +222,7 @@ const PAGES = [
 <li><b>Azkar and daily duas</b>.</li>
 <li><b>Qibla compass</b> and nearby masjids.</li>
 <li><b>Ramadan mode</b> with Sehri and Iftar times.</li>
-<li><b>Family mode</b> for your children's prayers, and an <b>accountability partner</b> who sees only your streak and how many prayers you prayed today.</li>
+<li><b>Family mode</b> for your children's prayers, and an <b>accountability partner</b> who sees your streak, today’s prayers and this week’s totals. One switch hides the details.</li>
 <li><b>Islamic calendar</b> with important dates, a <b>strong Fajr alarm</b>, <b>auto-silent</b> during namaz and a <b>travel (Qasr) reminder</b>.</li>
 <li>Track Sunnah, Witr, Tahajjud, fasting and Quran reading; insights, badges and a monthly PDF report.</li></ul>
 <p>Pay once: ₹99 for 30 days or ₹699 for 365 days. Nothing renews automatically.</p>
@@ -382,7 +391,7 @@ const FAQ = [
   ['How does the qaza tracker work?', 'When you mark a prayer as missed, it is added to your qaza list with its date. You can also add older missed prayers in bulk by years and months. Tick each one when you make it up. Pro adds a qaza planner with a daily goal.'],
   ['Does it have tasbeeh, azkar and a Qibla compass?', 'Yes, in Pro: a digital tasbeeh counter, azkar and daily duas, a Qibla compass with nearby masjids, Ramadan mode with Sehri and Iftar times, family mode and more. You can try all of them free for 7 days.'],
   ['Do I need an account?', 'No. You only need one for Pro, including the free trial, cloud backup and accountability partners. You can log in with Google or with your email.'],
-  ['Who can see my prayers?', 'Only you. Without an account, your record never leaves your phone, and a Pro cloud backup can be read only by you. An accountability partner sees only your name, your current streak and how many prayers you prayed today.'],
+  ['Who can see my prayers?', 'Only you. Without an account, your record never leaves your phone, and a Pro cloud backup can be read only by you. An accountability partner sees your name, streak, today’s five prayers (prayed or missed), this week’s prayed, missed and qaza totals, and extra worship. One switch hides those details, so they see only your name, streak and today’s count.'],
   ['Who makes My Islam Daily?', 'My Islam Daily is a product of Fableora. You can reach the team at help@fableora.com. Official accounts: Instagram @myislamdaily.app and YouTube @MyIslamDaily-app.'],
   ['Can I get a refund for Pro?', 'Yes. Email us within 7 days of paying and we refund you in full. See the <a href="refund.html">refund policy</a>.'],
 ];
@@ -398,7 +407,7 @@ PAGES.push({
 
 // Head template = privacy.html up to its title/SEO block, minus page-specific tags.
 const cut = tpl.indexOf('<!--seo-->') > -1 ? tpl.indexOf('<!--seo-->') : tpl.indexOf('<title>');
-const headTop = tpl.slice(0, cut)
+const headTop = fixCsp(tpl.slice(0, cut))
   .replace(/<meta name="description"[^>]*>\n?/, '').replace(/<link rel="canonical"[^>]*>\n?/, '').replace(/<meta property="og:[^>]*>\n?/g, '');
 
 for (const p of PAGES) {
@@ -411,7 +420,7 @@ ${ld(graph)}
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
-<body>
+${bodyTag(p.file)}
 ${HEADER}
 <main>
 <div class="wrap narrow">
@@ -485,7 +494,7 @@ ${ld(graph)}
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
-<body>
+${bodyTag(p.file)}
 ${HEADER.replace('<header class="site-header">', '<header class="site-header" dir="ltr" lang="en">')}
 <main>
 <div class="wrap narrow">
@@ -529,7 +538,9 @@ for (const [file, o] of Object.entries(EXISTING)) {
     graph = [{ '@type': 'WebPage', '@id': BASE + file, url: BASE + file, name: o.title, description: o.desc, isPartOf: { '@id': BASE + '#website' }, about: { '@id': BASE + '#app' } }, crumbs(o.title.split(/ · |: /)[0], file)];
   }
   html = patchHead(html, { ...o, file: url }, ld(graph));
-  html = patchFooter(html);
+  html = fixCsp(patchFooter(html))
+    .replace(/<header class="site-header">[\s\S]*?<\/header>/, () => HEADER)
+    .replace(/<body[^>]*>/, bodyTag(file));
   write(file, html);
 }
 
