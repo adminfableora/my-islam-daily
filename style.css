@@ -128,7 +128,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero[data-sky="maghrib"] img[data-for="maghrib"], .hero[data-sky="isha"] img[data-for="isha"] { opacity: 1; }
 
 .phone { border-radius: 42px; padding: 9px; background: #0a0d13; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 40px 80px rgba(6, 12, 26, .38); }
-.phone img, .phone .screen { border-radius: 34px; overflow: hidden; width: 100%; }
+.phone img, .phone .screen { background: #f3f1ea; border-radius: 34px; overflow: hidden; width: 100%; }
 
 /* the day: a sun path you can tap */
 .day { position: relative; z-index: 2; background: #0a1226; }
