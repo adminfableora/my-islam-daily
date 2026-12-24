@@ -551,6 +551,8 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(([u, pr]) => `<url><loc>${BASE + u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
 </urlset>
 `);
+// Plain-text copy under a new name: Search Console kept showing "Couldn't fetch" for sitemap.xml.
+write('sitemap-pages.txt', urls.map(([u]) => BASE + u).join('\n') + '\n');
 // Only effective if served from the host root; kept here as the source for the root repo copy.
 write('robots.txt', `User-agent: *
 Allow: /
