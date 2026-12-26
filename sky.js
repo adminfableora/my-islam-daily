@@ -7,8 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
       dhuhr: ['Dhuhr', 'Marked straight from the reminder. On Fridays it says Jumu\u2019ah.'],
       asr: ['Asr', 'Busy? Before the time ends, it quietly asks: did you pray?'],
       maghrib: ['Maghrib', 'In Ramadan, this is also your iftar time.'],
-      isha: ['Isha', 'All five marked. Your streak grows by a day.']
+      isha: ['Isha', 'Mark it and all five are done. Your streak grows by a day.']
     };
+    // The alert on the phone always names the chosen prayer (times match the demo screens).
+    var TIMES = { fajr: '5:49 AM', dhuhr: '12:38 PM', asr: '4:31 PM', maghrib: '6:06 PM', isha: '7:25 PM' };
+    var alertT = document.getElementById('alert-t'), alertB = document.getElementById('alert-b');
     var note = document.getElementById('day-note');
     var tabs = [].slice.call(hero.querySelectorAll('[data-set]'));
     var load = function () {
@@ -17,6 +20,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var set = function (k) {
       hero.setAttribute('data-sky', k);
       tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-set') === k)); });
+      alertT.textContent = 'It\u2019s time for ' + NOTES[k][0];
+      alertB.textContent = 'Started at ' + TIMES[k];
       note.textContent = '';
       var b = document.createElement('b');
       b.textContent = NOTES[k][0] + '. ';
