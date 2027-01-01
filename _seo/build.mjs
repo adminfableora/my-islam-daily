@@ -30,19 +30,20 @@ const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 const tpl = read('privacy.html');
 const HEADER = `<header class="site-header"><div class="wrap">
-<a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="36" height="36">My Islam Daily</a>
+<a class="brand" href="index.html" aria-label="My Islam Daily, home"><img class="brand-mark" src="icon.svg" alt="" width="36" height="36">My Islam Daily</a>
 <nav class="nav" aria-label="Main">
-<a class="link" href="index.html#features">Features</a>
-<a class="link" href="guide.html">Guide</a>
+<a class="link" href="index.html#today">Today</a>
+<a class="link" href="tools.html">Tools</a>
+<a class="link" href="index.html#quran">Quran</a>
 <a class="link" href="index.html#pricing">Pricing</a>
+<a class="link" href="guide.html">Guide</a>
 <a class="link" href="faq.html">FAQ</a>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
 </nav>
 <a class="btn btn-small header-cta" href="${APK}">Download</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="index.html#today">Today</a><a href="tools.html">Tools</a><a href="index.html#quran">Quran</a><a href="index.html#pricing">Pricing</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a></div></details>
 </div></header>`;
-// Sky behind each inner page title (see style.css). Pages not listed use the night sky.
-const SKY = { 'ramadan-app.html': 'maghrib', 'fajr-alarm-app.html': 'fajr', 'prayer-times-app-india-pakistan.html': 'dhuhr', 'guide.html': 'dhuhr', 'qaza-tracker-app.html': 'asr', 'qaza-namaz-calculator.html': 'asr', 'tasbeeh-counter-app.html': 'fajr', 'qibla-direction-app.html': 'dhuhr', 'hi.html': 'maghrib', 'ur.html': 'fajr' };
-const bodyTag = file => SKY[file] ? `<body data-sky="${SKY[file]}">` : '<body>';
+const bodyTag = file => file === 'index.html' ? '<body class="home">' : '<body>';
 const fixCsp = html => html.includes("font-src") ? html : html.replace("style-src 'self';", "style-src 'self'; font-src 'self';");
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
 const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
@@ -51,12 +52,12 @@ const FOOTER = `<footer class="site-footer"><div class="wrap">
 <div class="foot-top">
 <div><a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="36" height="36">My Islam Daily</a>
 <p>A free namaz tracker for Android, made by Fableora. Questions? <a href="mailto:help@fableora.com">help@fableora.com</a></p></div>
-<nav class="foot-col" aria-label="The app"><h2>The app</h2><a href="download.html">Download</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a></nav>
+<nav class="foot-col" aria-label="The app"><h2>The app</h2><a href="download.html">Download</a><a href="tools.html">Free tools</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="hi.html" lang="hi">हिंदी</a><a href="ur.html" lang="ur">اردو</a></nav>
 <nav class="foot-col" aria-label="Prayer"><h2>Prayer</h2><a href="namaz-tracker-app.html">Namaz tracker</a><a href="qaza-tracker-app.html">Qaza tracker</a><a href="qaza-namaz-calculator.html">Qaza calculator</a><a href="prayer-times-app-india-pakistan.html">Prayer times</a><a href="fajr-alarm-app.html">Fajr alarm</a></nav>
 <nav class="foot-col" aria-label="More"><h2>More</h2><a href="quran-app-urdu-hindi-translation.html">Quran</a><a href="ramadan-app.html">Ramadan app</a><a href="tasbeeh-counter-app.html">Tasbeeh</a><a href="qibla-direction-app.html">Qibla</a><a href="islamic-app.html">Islamic app</a></nav>
 <nav class="foot-col" aria-label="Follow us"><h2>Follow us</h2><a href="${IG}" target="_blank" rel="noopener me">Instagram</a><a href="${YT}" target="_blank" rel="noopener me">YouTube</a><a href="${FB}" target="_blank" rel="noopener me">Facebook</a><a href="${XURL}" target="_blank" rel="noopener me">X</a><a href="${PIN}" target="_blank" rel="noopener me">Pinterest</a><a href="${THREADS}" target="_blank" rel="noopener me">Threads</a></nav>
 </div>
-<div class="foot-end"><span>My Islam Daily is a product of Fableora.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></span></div>
+<div class="foot-end"><span>My Islam Daily is a product of Fableora.</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a></nav></div>
 </div></footer>`;
 
 const ORG = {
@@ -521,6 +522,7 @@ ${FOOTER.replace('<footer class="site-footer">', '<footer class="site-footer" di
 // ---------- existing pages ----------
 const EXISTING = {
   'index.html': { title: 'My Islam Daily: Free Namaz Tracker, Qaza & Prayer Times App (Android)', desc: 'Free Android namaz tracker and Islamic app: prayer times, adhan reminders and a qaza list. Pro adds tasbeeh, azkar, Qibla and Ramadan mode. English, Hindi, Urdu.' },
+  'tools.html': { title: 'Free Islamic Tools: Prayer Timetable, Tasbeeh, Qibla, Qaza & Zakat', desc: 'Free tools that work in your browser: a monthly prayer timetable for your city, tasbeeh counter, Qibla direction, qaza count and zakat calculator.' },
   'guide.html': { title: 'How to Use My Islam Daily: Complete App Guide', desc: 'A step-by-step guide to every feature in My Islam Daily: tracking prayers, qaza, reminders, tasbeeh, azkar, Qibla, widgets, backup and Pro.' },
   'privacy.html': { title: 'Privacy Policy · My Islam Daily', desc: 'What the My Islam Daily app collects, why, and how to delete it.' },
   'contact.html': { title: 'Contact My Islam Daily', desc: 'How to contact the My Islam Daily team: email help@fableora.com, Instagram @myislamdaily.app, YouTube @MyIslamDaily-app.' },
@@ -545,7 +547,7 @@ for (const [file, o] of Object.entries(EXISTING)) {
 }
 
 // ---------- sitemap, robots, llms.txt ----------
-const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['qaza-namaz-calculator.html', '0.9'], ['fajr-alarm-app.html', '0.8'], ['quran-app-urdu-hindi-translation.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
+const urls = [['', '1.0'], ['hi.html', '0.9'], ['ur.html', '0.9'], ['namaz-tracker-app.html', '0.9'], ['qaza-tracker-app.html', '0.9'], ['prayer-times-app-india-pakistan.html', '0.9'], ['islamic-app.html', '0.9'], ['download.html', '0.9'], ['qaza-namaz-calculator.html', '0.9'], ['fajr-alarm-app.html', '0.8'], ['quran-app-urdu-hindi-translation.html', '0.9'], ['ramadan-app.html', '0.9'], ['tasbeeh-counter-app.html', '0.8'], ['qibla-direction-app.html', '0.8'], ['tools.html', '0.9'], ['faq.html', '0.8'], ['guide.html', '0.8'], ['contact.html', '0.4'], ['privacy.html', '0.3'], ['terms.html', '0.3'], ['refund.html', '0.3']];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr]) => `<url><loc>${BASE + u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join('\n')}
@@ -612,6 +614,7 @@ ${PRO_LIST.map(s => '- ' + s).join('\n')}
 - [Ramadan 2027 app: Sehri and Iftar times](${BASE}ramadan-app.html)
 - [Digital tasbeeh counter](${BASE}tasbeeh-counter-app.html)
 - [Qibla direction and nearby masjids](${BASE}qibla-direction-app.html)
+- [Free web tools: monthly prayer timetable, tasbeeh, Qibla, qaza and zakat](${BASE}tools.html)
 - [FAQ](${BASE}faq.html)
 - [Full guide](${BASE}guide.html)
 - [Privacy policy](${BASE}privacy.html)

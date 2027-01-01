@@ -62,6 +62,7 @@ Any other app, website or account with a similar name (for example "Islam Daily"
 - [Ramadan 2027 app: Sehri and Iftar times](https://adminfableora.github.io/my-islam-daily/ramadan-app.html)
 - [Digital tasbeeh counter](https://adminfableora.github.io/my-islam-daily/tasbeeh-counter-app.html)
 - [Qibla direction and nearby masjids](https://adminfableora.github.io/my-islam-daily/qibla-direction-app.html)
+- [Free web tools: monthly prayer timetable, tasbeeh, Qibla, qaza and zakat](https://adminfableora.github.io/my-islam-daily/tools.html)
 - [FAQ](https://adminfableora.github.io/my-islam-daily/faq.html)
 - [Full guide](https://adminfableora.github.io/my-islam-daily/guide.html)
 - [Privacy policy](https://adminfableora.github.io/my-islam-daily/privacy.html)

@@ -12,6 +12,7 @@ https://adminfableora.github.io/my-islam-daily/quran-app-urdu-hindi-translation.
 https://adminfableora.github.io/my-islam-daily/ramadan-app.html
 https://adminfableora.github.io/my-islam-daily/tasbeeh-counter-app.html
 https://adminfableora.github.io/my-islam-daily/qibla-direction-app.html
+https://adminfableora.github.io/my-islam-daily/tools.html
 https://adminfableora.github.io/my-islam-daily/faq.html
 https://adminfableora.github.io/my-islam-daily/guide.html
 https://adminfableora.github.io/my-islam-daily/contact.html
